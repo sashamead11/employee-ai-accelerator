@@ -1,0 +1,984 @@
+{
+ "generated_by": "Hand-written placeholders in the shape Claude returns. Regenerate through live mode (npm run samples) once the API key is set, so the samples are real output.",
+ "samples": [
+  {
+   "id": "sample-chargebacks",
+   "name": "Sample: Chargebacks analyst",
+   "source": "sample",
+   "survey": {
+    "role_id": "chargeback_analyst",
+    "region": "US",
+    "tasks": [
+     {
+      "label": "Dispute invalid claims and get them reversed",
+      "hours": 10,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Analyze chargebacks and prepare credit memos for the top 10 customers",
+      "hours": 8,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Keep a schedule of open chargebacks with status and challenges",
+      "hours": 4,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Coordinate with Sales, Accounts Payable and division presidents",
+      "hours": 3,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "retailer_deductions",
+     "retailer_edi",
+     "po_invoices",
+     "everyday_personal"
+    ],
+    "ai_tools": [
+     "Company AI assistant"
+    ],
+    "ai_frequency": "weekly"
+   },
+   "ai_office_confirmed": [
+    3
+   ],
+   "raw": {
+    "note_for_employee": "Start with dispute packages: they're your biggest block of time and every won dispute is money back. Check the retailer agreements with Legal once, and all four ideas are clear to use.",
+    "use_cases": [
+     {
+      "title": "Draft dispute packages for invalid deductions",
+      "task_index": 0,
+      "what_to_do": "Give Claude the deduction details, the matching PO, invoice and proof of delivery, and ask for a dispute letter in the retailer's format. You check the facts and send it. Freed time goes to disputing smaller deductions you skip today.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_deductions",
+       "po_invoices"
+      ],
+      "kpi_lever_id": "L3",
+      "kpi_type": "direct",
+      "kpi_how": "More invalid deductions disputed and won back.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Retailer deduction data comes with agreement terms.",
+      "first_step": "Check with Legal that the largest retailers' agreements allow AI use on deduction data.",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Drafting from documents you already have is a strong fit.",
+      "starter_prompt": "You are helping me dispute a retailer deduction. Here are the deduction details: [paste]. Here is the PO, invoice and proof of delivery: [paste]. Draft a short dispute letter that cites the evidence line by line, and list anything missing.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Find the reason codes behind repeat chargebacks",
+      "task_index": 1,
+      "what_to_do": "Each month, paste the chargeback log and ask Claude to group them by reason code and customer, and to point out the patterns that cost the most. Bring the top three to Sales and Operations.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_deductions"
+      ],
+      "kpi_lever_id": "L3",
+      "kpi_type": "direct",
+      "kpi_how": "Fixing root causes means fewer chargebacks in the first place.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Retailer deduction data comes with agreement terms.",
+      "first_step": "Check with Legal that the largest retailers' agreements allow AI use on deduction data.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Claude speeds up the grouping; the judgment on causes stays with you.",
+      "starter_prompt": "Here is this month's chargeback log: [paste]. Group the chargebacks by reason code and customer, total the dollars, and list the three patterns that cost the most with a likely cause for each.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Weekly open-chargeback summary",
+      "task_index": 2,
+      "what_to_do": "Paste the open-chargebacks schedule and ask Claude for a one-page status update: what's new, what's aging and what needs help from Sales or AP.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_deductions"
+      ],
+      "kpi_lever_id": "L3",
+      "kpi_type": "indirect",
+      "kpi_how": "Faster follow-up keeps disputes inside retailer deadlines.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Retailer deduction data comes with agreement terms.",
+      "first_step": "Check with Legal that the largest retailers' agreements allow AI use on deduction data.",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Summarizing a schedule you already keep is a strong fit.",
+      "starter_prompt": "Here is the open chargebacks schedule: [paste]. Write a one-page status update: new items, items older than 30 days, and who needs to act on each.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Shared deduction triage across Finance, Sales and AP",
+      "task_index": 3,
+      "what_to_do": "Set up one team workflow where new deductions are sorted by likely validity and routed to the right owner with the evidence attached. This needs the AI Office because it spans three teams.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_deductions",
+       "everyday_personal"
+      ],
+      "kpi_lever_id": "L3",
+      "kpi_type": "indirect",
+      "kpi_how": "Routing each deduction to the right owner faster lifts recovery.",
+      "flag": "yellow",
+      "guidelines": [
+       5,
+       3
+      ],
+      "flag_reason": "Partner data, plus contact names you can leave out.",
+      "first_step": "Check the retailer agreements with Legal, and drop contact names the routing doesn't need.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "A routing workflow helps, but owners still judge each case.",
+      "starter_prompt": "Here are this week's new deductions: [paste, without contact names]. Sort each one as likely valid, likely invalid or unclear, say why in one line, and suggest which team should own it: Finance, Sales or AP.",
+      "adoption_level": 4,
+      "suggest_ai_office": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-fpa",
+   "name": "Sample: Senior Financial Analyst (FP&A)",
+   "source": "sample",
+   "survey": {
+    "role_id": "fpa_senior_analyst",
+    "region": "US",
+    "tasks": [
+     {
+      "label": "Build short- and long-term forecasts by department and entity, including payroll and headcount",
+      "hours": 12,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Query large datasets in SQL and Snowflake to find business trends",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Define, track and present KPIs",
+      "hours": 5,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Build interactive dashboards in Power BI or Qlik",
+      "hours": 5,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "forecasts_budgets",
+     "sales_data",
+     "payroll"
+    ],
+    "ai_tools": [
+     "Company AI assistant",
+     "AI in software I already use"
+    ],
+    "ai_frequency": "daily"
+   },
+   "ai_office_confirmed": [
+    1
+   ],
+   "raw": {
+    "note_for_employee": "Variance commentary is ready today. The payroll forecast idea is worth a quick AI Office decision, and there's an allowed version you can use now.",
+    "use_cases": [
+     {
+      "title": "First drafts of forecast and variance commentary",
+      "task_index": 0,
+      "what_to_do": "Paste the forecast-versus-actual table and ask Claude to draft the commentary by department, flagging the biggest swings. You edit and add the context only you know.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "forecasts_budgets"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "indirect",
+      "kpi_how": "Faster, clearer commentary gets forecast changes to decision makers sooner.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Drafting commentary from a table is a strong fit.",
+      "starter_prompt": "Here is this month's forecast versus actual by department: [paste]. Draft two or three sentences per department explaining the variance, biggest first, and list the questions I should ask each owner.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Forecast payroll from individual pay data",
+      "task_index": 0,
+      "what_to_do": "Feed individual pay rates into Claude to build the payroll and headcount forecast. This uses Restricted payroll data, so it needs an approved use case first.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "payroll"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "indirect",
+      "kpi_how": "A faster payroll forecast improves the overall forecast.",
+      "flag": "red",
+      "guidelines": [
+       4
+      ],
+      "flag_reason": "Payroll and pay rates are Restricted.",
+      "first_step": "",
+      "compliant_alternative": "Use department-level payroll totals and headcount (Confidential), not individual pay, or ask the AI Office to approve the individual-level version.",
+      "fit": "medium",
+      "fit_reason": "Helps with the model build; the assumptions stay with you.",
+      "starter_prompt": "Here are payroll totals and headcount by department for the last 12 months: [paste totals only, no individual pay]. Build a simple 12-month forecast with hiring and merit assumptions I can change.",
+      "adoption_level": 2,
+      "suggest_ai_office": true
+     },
+     {
+      "title": "Write and explain Snowflake SQL",
+      "task_index": 1,
+      "what_to_do": "Describe the question in plain English and ask Claude for the SQL, with comments, then check it against a small sample before running it on the full data.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "sales_data"
+      ],
+      "kpi_lever_id": "L6",
+      "kpi_type": "indirect",
+      "kpi_how": "Quicker analysis of margin by customer and SKU.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Drafting and explaining queries is a strong fit.",
+      "starter_prompt": "I use Snowflake. Table [name] has columns [list]. Write SQL that shows gross margin by customer and SKU for the last four quarters, with comments, and tell me how to sanity-check the result.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Monthly KPI narrative for leadership",
+      "task_index": 2,
+      "what_to_do": "Ask Claude to turn the KPI table into a short narrative: what moved, why it matters and what to watch. Keep it to internal use until results are released.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "forecasts_budgets",
+       "sales_data"
+      ],
+      "kpi_lever_id": "L6",
+      "kpi_type": "indirect",
+      "kpi_how": "Leaders see margin and profitability shifts sooner.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Turning a table into a narrative is a strong fit.",
+      "starter_prompt": "Here is this month's KPI table: [paste]. Write a half-page narrative for leadership: the three biggest movements, the likely reason for each, and what to watch next month.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-hr-dc",
+   "name": "Sample: HR Generalist, Distribution Center",
+   "source": "sample",
+   "survey": {
+    "role_id": "hr_generalist_dc",
+    "region": "US",
+    "tasks": [
+     {
+      "label": "Support recruiting and hiring for the distribution center",
+      "hours": 10,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Run background, criminal, credit and reference checks on new hires",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Onboard new employees and help plan training",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Answer manager and employee questions and escalate issues",
+      "hours": 8,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "everyday_personal",
+     "background_checks",
+     "internal_docs",
+     "temp_rosters"
+    ],
+    "ai_tools": [],
+    "ai_frequency": "tried"
+   },
+   "ai_office_confirmed": [],
+   "raw": {
+    "note_for_employee": "Start with job postings for peak season: it's allowed today and saves hours. Keep background check results out of AI tools.",
+    "use_cases": [
+     {
+      "title": "Draft peak-season job postings and interview guides",
+      "task_index": 0,
+      "what_to_do": "Ask Claude to draft postings and a short structured interview guide for warehouse roles from the job description. Faster hiring before peak protects on-time shipping.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "internal_docs"
+      ],
+      "kpi_lever_id": "L4",
+      "kpi_type": "indirect",
+      "kpi_how": "Filling peak-season roles faster protects on-time in-full shipping.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Drafting a job description or interview guide is fine.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Drafting from a job description is a strong fit.",
+      "starter_prompt": "Here is the job description for [role] at our distribution center: [paste]. Draft a clear job posting and a 6-question structured interview guide with what a strong answer sounds like.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Rank candidates using background check results",
+      "task_index": 1,
+      "what_to_do": "Paste background check results into Claude and ask it to rank candidates. This is an AI decision about people using Restricted data, so it isn't allowed as described.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "background_checks"
+      ],
+      "kpi_lever_id": "time_only",
+      "kpi_type": "none",
+      "kpi_how": "",
+      "flag": "red",
+      "guidelines": [
+       4,
+       8
+      ],
+      "flag_reason": "Background check results are Restricted, and AI can't rank candidates.",
+      "first_step": "",
+      "compliant_alternative": "Use Claude to draft a review checklist for background checks, with no results in it. You make every decision.",
+      "fit": "low",
+      "fit_reason": "Judgment work about people.",
+      "starter_prompt": "Draft a checklist I can follow when reviewing a background check for a warehouse role: what to look at, what our policy says to escalate, and what to document. Don't include any candidate information.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Onboarding packet and first-week training plan",
+      "task_index": 2,
+      "what_to_do": "Ask Claude to turn existing onboarding procedures into a one-page checklist and a first-week training plan for each role.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "internal_docs"
+      ],
+      "kpi_lever_id": "time_only",
+      "kpi_type": "none",
+      "kpi_how": "",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Internal data.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Reformatting existing procedures is a strong fit.",
+      "starter_prompt": "Here are our onboarding procedures for [role]: [paste]. Turn them into a one-page new-hire checklist and a day-by-day first-week training plan.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Draft answers to common manager questions",
+      "task_index": 3,
+      "what_to_do": "Keep a short list of common questions and ask Claude to draft answers from the HR policies. Leave names and case details out.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "internal_docs",
+       "everyday_personal"
+      ],
+      "kpi_lever_id": "time_only",
+      "kpi_type": "none",
+      "kpi_how": "",
+      "flag": "yellow",
+      "guidelines": [
+       3
+      ],
+      "flag_reason": "Questions can include names you don't need.",
+      "first_step": "Remove names and case details before pasting a question.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Helps with policy questions; sensitive cases stay with you.",
+      "starter_prompt": "Here is our policy on [topic]: [paste]. A manager asked: [question, no names]. Draft a short, plain answer and say when this should be escalated.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-purchasing",
+   "name": "Sample: Purchasing Coordinator",
+   "source": "sample",
+   "survey": {
+    "role_id": "purchasing_coordinator",
+    "region": "US",
+    "tasks": [
+     {
+      "label": "Review and reconcile invoices daily in Concur",
+      "hours": 10,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Create purchase orders in SAP, including capital project orders",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Set up and maintain vendor records",
+      "hours": 3,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Negotiate pricing with existing vendors and onboard new ones",
+      "hours": 3,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "po_invoices",
+     "vendor_contracts"
+    ],
+    "ai_tools": [],
+    "ai_frequency": "never"
+   },
+   "ai_office_confirmed": [],
+   "raw": {
+    "note_for_employee": "Start by checking invoices against contract prices. It's allowed today, and every mismatch you catch is money kept.",
+    "use_cases": [
+     {
+      "title": "Catch invoices that don't match contract prices",
+      "task_index": 0,
+      "what_to_do": "Each day, paste the invoice lines and the contract price list and ask Claude to flag any line that doesn't match, with the difference. You confirm and short-pay or dispute.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "po_invoices",
+       "vendor_contracts"
+      ],
+      "kpi_lever_id": "L2",
+      "kpi_type": "direct",
+      "kpi_how": "Fewer overpayments against contract rates.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Line-by-line comparison and notes are a strong fit.",
+      "starter_prompt": "Here are today's invoice lines: [paste]. Here is the contract price list: [paste]. List every line where price, quantity or charges don't match the contract, with the dollar difference.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Use SAP's AI assist to draft purchase orders",
+      "task_index": 1,
+      "what_to_do": "If IT turns on SAP's AI features, use them to pre-fill routine purchase orders from past orders, then check before you submit.",
+      "tool_id": "software_ai",
+      "data_type_ids": [
+       "po_invoices"
+      ],
+      "kpi_lever_id": "time_only",
+      "kpi_type": "none",
+      "kpi_how": "",
+      "flag": "yellow",
+      "guidelines": [],
+      "flag_reason": "The AI feature has to be turned on by IT.",
+      "first_step": "Ask IT to turn on the AI feature in SAP.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Helps with routine orders; capital orders still need care.",
+      "starter_prompt": "(Inside SAP) Pre-fill a purchase order for [supplier] based on the last three orders for [item].",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Prep for vendor price talks",
+      "task_index": 3,
+      "what_to_do": "Before a renewal, ask Claude to summarize what you paid each vendor over the last year and draft the questions and asks for the conversation.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "po_invoices",
+       "vendor_contracts"
+      ],
+      "kpi_lever_id": "L2",
+      "kpi_type": "direct",
+      "kpi_how": "Better-prepared renewals lower prices.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Speeds up the prep; the negotiation is yours.",
+      "starter_prompt": "Here is what we paid [vendor] over the last 12 months: [paste]. Here is the current contract: [paste]. Summarize price trends and draft five specific asks for the renewal conversation.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-sourcing",
+   "name": "Sample: Sourcing Manager, Product",
+   "source": "sample",
+   "survey": {
+    "role_id": "sourcing_manager_product",
+    "region": "Asia Pacific",
+    "tasks": [
+     {
+      "label": "Negotiate product costs with factories",
+      "hours": 10,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Shift sourcing between countries as tariffs change",
+      "hours": 8,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Track production timelines and resolve delays",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Find, vet and manage factories, mostly in China",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "supplier_quotes",
+     "po_invoices",
+     "everyday_personal"
+    ],
+    "ai_tools": [
+     "Company AI assistant"
+    ],
+    "ai_frequency": "weekly"
+   },
+   "ai_office_confirmed": [
+    1
+   ],
+   "raw": {
+    "note_for_employee": "Should-cost models before negotiations are the biggest lever here. Confirm once with Legal that supplier quotes can go into Claude.",
+    "use_cases": [
+     {
+      "title": "Should-cost model and quote comparison",
+      "task_index": 0,
+      "what_to_do": "Before each negotiation, give Claude the factory quotes and the bill of materials and ask for a should-cost breakdown and a side-by-side of the quotes. Use the gaps as your talking points.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "supplier_quotes"
+      ],
+      "kpi_lever_id": "L1",
+      "kpi_type": "direct",
+      "kpi_how": "Lower landed product cost.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Supplier quotes can come with confidentiality terms.",
+      "first_step": "Check with Legal that supplier agreements allow AI use on quotes.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Claude speeds up the model; the negotiation is yours.",
+      "starter_prompt": "Here are three factory quotes for [product]: [paste]. Here is the bill of materials: [paste]. Build a should-cost breakdown, compare the quotes line by line, and list where each factory is above should-cost.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Tariff scenarios by sourcing country",
+      "task_index": 1,
+      "what_to_do": "Ask Claude to compare landed cost for a product under different sourcing countries and tariff rates, so Sourcing, Finance and Category can decide together. Worth setting up as a shared workflow.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "supplier_quotes",
+       "public_materials"
+      ],
+      "kpi_lever_id": "L1",
+      "kpi_type": "direct",
+      "kpi_how": "Better sourcing decisions as tariffs change.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Uses supplier quotes.",
+      "first_step": "Check with Legal that supplier agreements allow AI use on quotes.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Speeds up scenario math; the decision is shared.",
+      "starter_prompt": "Here are quotes for [product] from factories in [countries]: [paste]. Using these tariff rates [paste], compare landed cost per unit in each country and say what would change the answer.",
+      "adoption_level": 3,
+      "suggest_ai_office": true
+     },
+     {
+      "title": "Production delay summaries from factory updates",
+      "task_index": 2,
+      "what_to_do": "Paste factory status emails and ask Claude for a weekly list of orders at risk, by ship date. Remove contact details first. Local privacy law applies to personal details in Asia Pacific.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "supplier_quotes",
+       "everyday_personal"
+      ],
+      "kpi_lever_id": "L4",
+      "kpi_type": "indirect",
+      "kpi_how": "Earlier warning on late production protects on-time delivery.",
+      "flag": "yellow",
+      "guidelines": [
+       5,
+       3
+      ],
+      "flag_reason": "Supplier data plus contact details; local privacy law applies in Asia Pacific.",
+      "first_step": "Remove names and contact details before pasting.",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Summarizing updates is a strong fit.",
+      "starter_prompt": "Here are this week's factory status updates: [paste, without names or contact details]. List each order at risk of shipping late, by how many days, and the reason.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Summarize factory audit reports",
+      "task_index": 3,
+      "what_to_do": "Ask Claude to summarize each audit report into issues, severity and follow-ups, so you can compare factories quickly.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "supplier_quotes"
+      ],
+      "kpi_lever_id": "L1",
+      "kpi_type": "indirect",
+      "kpi_how": "Faster vetting widens the factory pool for cost talks.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Audit reports come from suppliers.",
+      "first_step": "Check with Legal that supplier agreements allow AI use on audits.",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Summarizing reports is a strong fit.",
+      "starter_prompt": "Here is a factory audit report: [paste]. Summarize the findings as a table of issue, severity and follow-up, and give an overall recommendation in one line.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-edi",
+   "name": "Sample: EDI Analyst",
+   "source": "sample",
+   "survey": {
+    "role_id": "edi_analyst",
+    "region": "US",
+    "tasks": [
+     {
+      "label": "Investigate and fix EDI errors and failed transmissions",
+      "hours": 12,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Monitor daily EDI transactions with retailers (orders, ship notices, invoices)",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Work with the EDI provider on mapping issues",
+      "hours": 4,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Keep mapping specifications and partner documentation current",
+      "hours": 3,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "retailer_edi",
+     "system_config"
+    ],
+    "ai_tools": [
+     "Company AI assistant"
+    ],
+    "ai_frequency": "weekly"
+   },
+   "ai_office_confirmed": [
+    1
+   ],
+   "raw": {
+    "note_for_employee": "Error triage is the place to start, since EDI errors turn into chargebacks. The auto-fix agent is a good AI Office request.",
+    "use_cases": [
+     {
+      "title": "Explain failed transmissions and the likely fix",
+      "task_index": 0,
+      "what_to_do": "Paste the error message and the failing document and ask Claude what went wrong and how to fix it. Fewer errors mean fewer retailer chargebacks.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_edi",
+       "system_config"
+      ],
+      "kpi_lever_id": "L3",
+      "kpi_type": "indirect",
+      "kpi_how": "Fewer EDI errors that trigger chargebacks.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Retailer EDI data comes with agreement terms.",
+      "first_step": "Check with Legal that retailer agreements allow AI use on EDI documents.",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Explaining errors from the document is a strong fit.",
+      "starter_prompt": "Here is a failed EDI [document type] and the error message: [paste]. Explain in plain English what's wrong, the most likely cause, and the fix.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Agent that auto-corrects ship notice errors",
+      "task_index": 1,
+      "what_to_do": "An agent that watches the EDI feed and corrects ship notice errors before they reach the retailer. This connects AI to a system and takes actions, so it needs a decision.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_edi",
+       "system_config"
+      ],
+      "kpi_lever_id": "L4",
+      "kpi_type": "indirect",
+      "kpi_how": "Cleaner ship notices reduce OTIF fines.",
+      "flag": "red",
+      "guidelines": [
+       11,
+       12
+      ],
+      "flag_reason": "Connecting AI to systems and letting it change records needs approval.",
+      "first_step": "",
+      "compliant_alternative": "Today: export the day's errors and ask Claude for a summary with suggested fixes you apply yourself. Ask the AI Office about the agent.",
+      "fit": "medium",
+      "fit_reason": "Helps with routine errors; edge cases need a person.",
+      "starter_prompt": "Here is today's export of EDI errors: [paste]. Group them by type, suggest a fix for each group, and flag any that could cause a chargeback.",
+      "adoption_level": 4,
+      "suggest_ai_office": true
+     },
+     {
+      "title": "Draft mapping specs and partner documentation",
+      "task_index": 3,
+      "what_to_do": "Ask Claude to turn your mapping notes into a clean specification and a partner setup guide.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "system_config"
+      ],
+      "kpi_lever_id": "L4",
+      "kpi_type": "indirect",
+      "kpi_how": "Clear specs speed up new trading partners and cut setup errors.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Turning notes into documents is a strong fit.",
+      "starter_prompt": "Here are my mapping notes for [partner] [document type]: [paste]. Turn them into a mapping specification table and a one-page setup guide.",
+      "adoption_level": 1,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "sample-demand",
+   "name": "Sample: Demand Planner",
+   "source": "sample",
+   "survey": {
+    "role_id": "demand_planner",
+    "region": "Europe",
+    "tasks": [
+     {
+      "label": "Lead monthly demand forecasts by customer and product, gathering and validating the data",
+      "hours": 12,
+      "custom": false,
+      "starred": true
+     },
+     {
+      "label": "Review statistical forecast models and analyze forecast error trends",
+      "hours": 6,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Take part in monthly S&OP meetings with Marketing, Sales and Finance",
+      "hours": 4,
+      "custom": false,
+      "starred": false
+     },
+     {
+      "label": "Flag bottlenecks and excess inventory, and escalate forecast issues to senior management",
+      "hours": 5,
+      "custom": false,
+      "starred": false
+     }
+    ],
+    "data_types": [
+     "forecasts_budgets",
+     "sales_data",
+     "retailer_edi",
+     "carrier_3pl"
+    ],
+    "ai_tools": [
+     "Company AI assistant",
+     "AI in software I already use"
+    ],
+    "ai_frequency": "daily"
+   },
+   "ai_office_confirmed": [
+    1
+   ],
+   "raw": {
+    "note_for_employee": "Forecast-error write-ups are ready today. The S&OP pack is worth making a team workflow.",
+    "use_cases": [
+     {
+      "title": "Root causes behind forecast error",
+      "task_index": 1,
+      "what_to_do": "Each month, give Claude the forecast-error table by customer and product and ask for the likely causes and what to change. You decide what to adjust.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "forecasts_budgets",
+       "sales_data"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "direct",
+      "kpi_how": "Lower forecast error.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Speeds up the analysis; the calls are yours.",
+      "starter_prompt": "Here is forecast error by customer and product for the last three months: [paste]. Find the biggest misses, suggest likely causes, and list what I should check before changing the model.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Pre-read pack for monthly S&OP",
+      "task_index": 2,
+      "what_to_do": "Ask Claude to draft the S&OP pre-read from the forecast changes, risks and open decisions, so the meeting spends time on decisions. Worth setting up for the whole S&OP group.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "forecasts_budgets",
+       "sales_data"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "indirect",
+      "kpi_how": "Better S&OP decisions on forecast and inventory.",
+      "flag": "green",
+      "guidelines": [],
+      "flag_reason": "Approved tool, Confidential data allowed.",
+      "first_step": "",
+      "compliant_alternative": "",
+      "fit": "high",
+      "fit_reason": "Drafting a pre-read from tables is a strong fit.",
+      "starter_prompt": "Here are this month's forecast changes, risks and open decisions: [paste]. Draft a one-page S&OP pre-read: what changed, why, and the three decisions we need.",
+      "adoption_level": 3,
+      "suggest_ai_office": true
+     },
+     {
+      "title": "Check retailer order data before forecasting",
+      "task_index": 0,
+      "what_to_do": "Before each forecast, paste the retailer order summary and ask Claude to flag gaps, duplicates and odd spikes to check.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "retailer_edi",
+       "sales_data"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "direct",
+      "kpi_how": "Cleaner inputs, lower forecast error.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Retailer data comes with agreement terms.",
+      "first_step": "Check with Legal that retailer agreements allow AI use on order data.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Helps catch issues; validation stays with you.",
+      "starter_prompt": "Here is this month's retailer order summary by customer and product: [paste]. Flag gaps, duplicates and unusual spikes compared with the last three months.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     },
+     {
+      "title": "Excess inventory list with suggested actions",
+      "task_index": 3,
+      "what_to_do": "Give Claude inventory and sales by product and ask for the items most at risk of excess, with options such as promotions or rebalancing.",
+      "tool_id": "claude_enterprise",
+      "data_type_ids": [
+       "sales_data",
+       "carrier_3pl"
+      ],
+      "kpi_lever_id": "L5",
+      "kpi_type": "direct",
+      "kpi_how": "Less excess inventory.",
+      "flag": "yellow",
+      "guidelines": [
+       5
+      ],
+      "flag_reason": "Third-party warehouse data comes with agreement terms.",
+      "first_step": "Check with Legal that third-party warehouse agreements allow AI use on inventory data.",
+      "compliant_alternative": "",
+      "fit": "medium",
+      "fit_reason": "Speeds up the list; decisions stay with you.",
+      "starter_prompt": "Here is inventory on hand and the last 12 weeks of sales by product: [paste]. List the 20 products most at risk of excess, weeks of supply for each, and one suggested action.",
+      "adoption_level": 2,
+      "suggest_ai_office": false
+     }
+    ]
+   }
+  }
+ ]
+}

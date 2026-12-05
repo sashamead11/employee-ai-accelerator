@@ -1,0 +1,47 @@
+// Quick checks on the rule check and the math. Run: npm test
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { checkUseCase, processResponse, rollup, validateSurvey } from "../lib/logic.js";
+
+const company = JSON.parse(readFileSync(new URL("../config/companies/housewares-650m.json", import.meta.url)));
+const { samples } = JSON.parse(readFileSync(new URL("../demo/samples.json", import.meta.url)));
+const base = { title: "t", task_index: 0, what_to_do: "", tool_id: "claude_enterprise", data_type_ids: ["internal_docs"], kpi_lever_id: "L3", kpi_type: "direct", kpi_how: "", flag: "green", guidelines: [], flag_reason: "", first_step: "", compliant_alternative: "", fit: "high", fit_reason: "", starter_prompt: "", adoption_level: 1, suggest_ai_office: false };
+
+// Restricted data is never green.
+assert.equal(checkUseCase({ ...base, data_type_ids: ["background_checks"] }, company).flag, "red");
+// Partner data is at least yellow.
+assert.equal(checkUseCase({ ...base, data_type_ids: ["retailer_deductions"] }, company).flag, "yellow");
+// Public tools can't take Confidential data: tool is swapped and the flag goes up.
+const swapped = checkUseCase({ ...base, tool_id: "public_free", data_type_ids: ["forecasts_budgets"] }, company);
+assert.equal(swapped.tool_id, "claude_enterprise");
+assert.equal(swapped.flag, "yellow");
+// Unknown tool is red.
+assert.equal(checkUseCase({ ...base, tool_id: "some_plugin" }, company).flag, "red");
+// Citing guideline 8 means red.
+assert.equal(checkUseCase({ ...base, guidelines: [8] }, company).flag, "red");
+// Unknown lever becomes Time only.
+assert.equal(checkUseCase({ ...base, kpi_lever_id: "L9" }, company).kpi_name, "Time only");
+// The rule check never lowers a flag.
+assert.equal(checkUseCase({ ...base, flag: "red", compliant_alternative: "x" }, company).flag, "red");
+
+// Math matches the How It Works example: 10 h, high fit -> 3 to 5 h; $65K-$75K -> about $6K-$10K.
+const cb = samples.find((s) => s.id === "sample-chargebacks");
+const p = processResponse(cb.survey, cb.raw, company);
+assert.equal(p.use_cases[0].hours_low, 3);
+assert.equal(p.use_cases[0].hours_high, 5);
+assert.ok(p.use_cases[0].value_low > 5500 && p.use_cases[0].value_low < 6500, String(p.use_cases[0].value_low));
+assert.ok(p.use_cases[0].value_high > 9500 && p.use_cases[0].value_high < 10500, String(p.use_cases[0].value_high));
+
+// Every sample survey is valid, and rollup totals are sums of rows.
+for (const s of samples) assert.deepEqual(validateSurvey(s.survey, company), [], s.id);
+const R = rollup(samples, company);
+const rowSum = R.rows.filter((r) => !r.blocked).reduce((x, r) => x + r.value_high, 0);
+assert.equal(R.totals.value_high, rowSum);
+
+for (const s of samples) {
+  const q = processResponse(s.survey, s.raw, company);
+  const raised = q.use_cases.filter((u) => u.rule_notes.length);
+  console.log(`${s.id}: ${q.use_cases.map((u) => u.flag).join(", ")} | ${q.totals.hours_low}-${q.totals.hours_high} h/wk${raised.length ? ` | rule check notes on ${raised.length}` : ""}`);
+}
+console.log(`Rollup: ${R.totals.use_cases} use cases, $${R.totals.value_low}-$${R.totals.value_high}/yr, blocked $${R.totals.blocked_low}-$${R.totals.blocked_high}`);
+console.log("All checks passed.");

@@ -1,0 +1,16 @@
+{
+  "name": "employee-ai-accelerator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A five-minute employee survey that returns each person's own AI use cases, checked against company AI guidelines, and rolls them up for leadership by value.",
+  "scripts": {
+    "test": "node scripts/check.mjs",
+    "samples": "node scripts/regenerate-samples.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "engines": { "node": ">=20" }
+}

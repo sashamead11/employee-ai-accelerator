@@ -1,0 +1,311 @@
+{
+  "id": "housewares-650m",
+  "name": "a $650M housewares company",
+  "disclaimer": "Outside-in demo built from public information about a real, listed company, anonymized. Not affiliated with or endorsed by that company. Every item is labeled Published, Similar company or Assumed.",
+  "labels": {
+    "Published": "From the company's filings, earnings materials or job postings",
+    "Similar company": "From a job posting for the same role at a similar company",
+    "Assumed": "A placeholder a real client would confirm or replace"
+  },
+  "context": {
+    "label": "Published",
+    "summary": "Designs and markets kitchenware, tableware and home products made mostly by overseas contract manufacturers, and sells them mainly to large retailers.",
+    "facts": [
+      "2025 net sales of $647.9M. About 1,080 full-time employees (~790 U.S. and Puerto Rico, ~160 Europe, ~130 Asia Pacific), plus seasonal warehouse workers hired through temp agencies.",
+      "Its four largest retailers are 17%, 12%, 11% and 11% of 2025 net sales.",
+      "SG&A fell 10.9% to $142.4M in 2025, mainly on lower employee expenses.",
+      "2026 priorities: return to sales growth ($650M to $700M guidance), hold the lower cost base, stabilize the new East Coast warehouse, finish an international restructuring, manage tariff swings (including a $40.1M refund), and pursue acquisitions.",
+      "The CEO's 2025 shareholder letter says AI tools are being integrated across supply chain, marketing and operations, and that adoption is early. Named areas: forecasting, inventory and replenishment, everyday productivity, data entry, decision analysis and creative assets.",
+      "Systems: SAP (ERP), Concur (invoices and expenses), Dayforce (HR), Snowflake (data), Power BI or Qlik (dashboards), warehouse and transportation management systems, and EDI links with the largest customers."
+    ]
+  },
+  "value_levers": {
+    "label": "Assumed",
+    "note": "Use cases should aim first at buying better and shipping and selling more, not only at saving hours. The problems behind each lever are Published.",
+    "levers": [
+      { "id": "L1", "name": "Product cost", "kpi": "Landed product cost" },
+      { "id": "L2", "name": "Contract and invoice compliance", "kpi": "Invoices matching contract rates on freight, warehousing and temp labor" },
+      { "id": "L3", "name": "Deduction and chargeback recovery", "kpi": "Share of invalid deductions disputed and won back" },
+      { "id": "L4", "name": "On-time in-full delivery", "kpi": "OTIF rate and retailer fines" },
+      { "id": "L5", "name": "Forecast accuracy and inventory", "kpi": "Forecast error and excess or short inventory" },
+      { "id": "L6", "name": "Customer and SKU profitability", "kpi": "Margin by customer and SKU" }
+    ]
+  },
+  "approved_tools": {
+    "label": "Assumed",
+    "tools": [
+      {
+        "id": "claude_enterprise",
+        "name": "Claude (company Enterprise account)",
+        "who": "All office employees",
+        "allowed": ["Public", "Internal", "Confidential"],
+        "restricted_note": "Restricted data only for a use case the AI Office has approved"
+      },
+      {
+        "id": "software_ai",
+        "name": "AI features in licensed software (SAP, Concur, Dayforce, Power BI or Qlik, Microsoft 365)",
+        "who": "Anyone who uses that software",
+        "allowed": ["Public", "Internal", "Confidential"],
+        "needs_it_enablement": true,
+        "restricted_note": "Same data the software already handles, once IT has turned the feature on. Restricted data still needs an approved use case"
+      },
+      {
+        "id": "public_free",
+        "name": "Public AI tools on free or personal accounts",
+        "who": "Anyone",
+        "allowed": ["Public"]
+      }
+    ],
+    "approved_restricted_use_cases": []
+  },
+  "data_types": {
+    "label": "Assumed",
+    "note": "Built from the company's filings and back-office job postings. Partner sources are Published; what each agreement allows is Assumed until Legal confirms it.",
+    "items": [
+      { "id": "public_materials", "label": "Product listings, press releases, filings and earnings materials once released", "category": "Public" },
+      { "id": "internal_docs", "label": "Procedures, training materials, IT help articles", "category": "Internal" },
+      { "id": "meeting_notes", "label": "Meeting notes with no Confidential content", "category": "Internal" },
+      { "id": "forecasts_budgets", "label": "Forecasts, budgets and variance analysis", "category": "Confidential" },
+      { "id": "sales_data", "label": "Sales and margin by customer and SKU", "category": "Confidential" },
+      { "id": "po_invoices", "label": "Purchase orders and supplier invoices", "category": "Confidential" },
+      { "id": "vendor_contracts", "label": "Vendor contracts and rates (freight, warehouse, temp labor)", "category": "Confidential" },
+      { "id": "system_config", "label": "System configurations and EDI maps", "category": "Confidential" },
+      { "id": "everyday_personal", "label": "Everyday personal details (names, titles, contact info)", "category": "Confidential" },
+      { "id": "retailer_deductions", "label": "Retailer chargebacks, deductions and credit memos", "category": "Confidential", "partner": "its four largest retailers (about 51% of sales)" },
+      { "id": "retailer_edi", "label": "Retailer orders, ship notices, invoices and remittances (EDI)", "category": "Confidential", "partner": "its largest retailers and a discount chain partner, through an EDI provider" },
+      { "id": "supplier_quotes", "label": "Supplier quotes, costs, specs and factory audits", "category": "Confidential", "partner": "hundreds of suppliers and factories, mostly in China" },
+      { "id": "carrier_3pl", "label": "Carrier and third-party warehouse rates, shipments and inventory", "category": "Confidential", "partner": "freight carriers and third-party warehouses" },
+      { "id": "temp_rosters", "label": "Temp agency rosters, hours and rates", "category": "Confidential", "partner": "temp staffing agencies" },
+      { "id": "payroll", "label": "Payroll, pay rates and benefits elections", "category": "Restricted" },
+      { "id": "background_checks", "label": "Background, criminal and credit check results", "category": "Restricted" },
+      { "id": "performance_records", "label": "Performance, disciplinary and investigation records", "category": "Restricted" },
+      { "id": "health_leave", "label": "Health and leave information", "category": "Restricted" },
+      { "id": "gov_id_bank", "label": "Government ID numbers and bank details", "category": "Restricted" },
+      { "id": "unreleased_results", "label": "Unreleased results and acquisition work (inside information)", "category": "Restricted" },
+      { "id": "license_terms", "label": "License terms and royalty rates", "category": "Restricted" }
+    ]
+  },
+  "brands_and_claims": {
+    "licensed_brands": { "label": "Published", "text": "About 20% of gross sales comes from licensed brands, including a licensed appliance brand and a celebrity-licensed brand. Creating with them needs licensor approval (guideline 6); the approval route is Assumed." },
+    "real_people": { "label": "Published", "text": "The celebrity-licensed brand is tied to a real person (guideline 10)." },
+    "regulated_claims": { "label": "Published", "text": "Food-contact safety, California Prop 65 warnings and country of origin (guideline 9). These rarely come up in back-office roles." },
+    "inside_information": { "label": "Published", "text": "The company is listed on Nasdaq. Unreleased results, acquisition work and buyback plans are inside information until announced (guideline 4)." }
+  },
+  "ai_owner": {
+    "label": "Assumed",
+    "name": "AI Office",
+    "text": "A small working group drawn from IT, Legal, Finance and Supply Chain, aiming to decide within two weeks."
+  },
+  "value_assumptions": {
+    "label": "Assumed",
+    "weeks_per_year": 46,
+    "loaded_cost_multiplier": 1.3,
+    "hours_per_year": 2080,
+    "fit_bands": { "high": [0.3, 0.5], "medium": [0.15, 0.3], "low": [0.05, 0.15] },
+    "check_this_share": 0.25,
+    "salary_note": "Salary ranges are Assumed market ranges for the role. A real client replaces them with its own posted or internal ranges."
+  },
+  "departments": [
+    {
+      "name": "Finance and Accounting",
+      "about": "Monthly close, planning and analysis, retailer chargebacks, tax, treasury and investor relations. Runs on SAP, with Snowflake and Power BI or Qlik for analysis.",
+      "roles": [
+        {
+          "id": "fpa_senior_analyst", "title": "Senior Financial Analyst (FP&A)", "label": "Role and tasks Published",
+          "salary": [85000, 110000],
+          "tasks": [
+            "Build short- and long-term forecasts by department and entity, including payroll and headcount",
+            "Query large datasets in SQL and Snowflake to find business trends",
+            "Define, track and present KPIs",
+            "Build interactive dashboards in Power BI or Qlik",
+            "Partner with department leaders on budgets, efficiency and profitability"
+          ],
+          "levers": ["L5", "L6"]
+        },
+        {
+          "id": "staff_accountant", "title": "Staff Accountant", "label": "Role and tasks Published",
+          "salary": [65000, 80000],
+          "tasks": [
+            "Post journal entries and close the general ledger each month",
+            "Reconcile assigned balance sheet and income statement accounts",
+            "Prepare workpapers for internal and external audits",
+            "Handle ad hoc analysis"
+          ],
+          "levers": ["L2"]
+        },
+        {
+          "id": "chargeback_analyst", "title": "Financial Analyst, Chargebacks", "label": "Role and tasks Published",
+          "salary": [65000, 75000],
+          "tasks": [
+            "Analyze chargebacks and prepare credit memos for the top 10 customers",
+            "Review and approve credit memos for smaller customers",
+            "Dispute invalid claims and get them reversed",
+            "Keep a schedule of open chargebacks with status and challenges",
+            "Validate period-end accruals and prepare month-end entries",
+            "Coordinate with Sales, Accounts Payable and division presidents"
+          ],
+          "levers": ["L3"]
+        }
+      ]
+    },
+    {
+      "name": "Human Resources",
+      "about": "HR generalists at each distribution center and a corporate team in New York. Hiring includes background, criminal, credit and reference checks, and employee records live in Dayforce.",
+      "roles": [
+        {
+          "id": "hr_generalist_dc", "title": "HR Generalist, Distribution Center", "label": "Role and tasks Published",
+          "salary": [60000, 75000],
+          "tasks": [
+            "Support recruiting and hiring for the distribution center",
+            "Run background, criminal, credit and reference checks on new hires",
+            "Onboard new employees and help plan training",
+            "Answer manager and employee questions and escalate issues",
+            "Help write and roll out HR policies",
+            "Keep employee files accurate in Dayforce"
+          ],
+          "levers": ["L4", "L2"]
+        },
+        {
+          "id": "hr_business_partner", "title": "HR Business Partner, Corporate", "label": "Role and tasks Assumed",
+          "salary": [95000, 125000],
+          "tasks": [
+            "Advise managers on performance reviews and employee relations cases",
+            "Prepare compensation and promotion recommendations for leaders",
+            "Write job descriptions and postings",
+            "Run HR reporting on headcount, turnover and open roles",
+            "Support restructurings and organization changes"
+          ],
+          "levers": []
+        },
+        {
+          "id": "payroll_benefits", "title": "Payroll and Benefits Specialist", "label": "Role Assumed, tasks Similar company",
+          "salary": [60000, 75000],
+          "tasks": [
+            "Process multi-state payroll, including bonuses, new hires and terminations",
+            "Reconcile and audit payroll, taxes and deductions each cycle",
+            "Administer benefits enrollments and answer employee questions",
+            "Coordinate year-end payroll processing and W-2s",
+            "Send payroll reports to Finance"
+          ],
+          "levers": ["L2"]
+        }
+      ]
+    },
+    {
+      "name": "Procurement and Sourcing",
+      "about": "Buys warehouse and office supplies, freight, temp labor and services, and manages overseas product suppliers through the sourcing team. Purchase orders run in SAP, and invoices in Concur.",
+      "roles": [
+        {
+          "id": "purchasing_coordinator", "title": "Purchasing Coordinator", "label": "Role and tasks Published",
+          "salary": [50000, 65000],
+          "tasks": [
+            "Check warehouse supply levels weekly, including packaging and pallets",
+            "Create purchase orders in SAP, including capital project orders",
+            "Review and reconcile invoices daily in Concur",
+            "Prepare month-end accruals",
+            "Set up and maintain vendor records",
+            "Negotiate pricing with existing vendors and onboard new ones"
+          ],
+          "levers": ["L2"]
+        },
+        {
+          "id": "procurement_manager_indirect", "title": "Procurement Manager, Indirect Spend", "label": "Role Assumed, tasks Similar company",
+          "salary": [110000, 140000],
+          "tasks": [
+            "Run RFQs and RFPs for freight, third-party warehousing and temp labor",
+            "Negotiate contracts and onboard new suppliers",
+            "Track supplier performance and service levels",
+            "Build category strategies with business units",
+            "Report savings against budget"
+          ],
+          "levers": ["L2", "L4"]
+        },
+        {
+          "id": "sourcing_manager_product", "title": "Sourcing Manager, Product", "label": "Team Published, tasks Similar company",
+          "salary": [100000, 130000],
+          "tasks": [
+            "Find, vet and manage factories, mostly in China",
+            "Negotiate product costs with factories",
+            "Meet factories on product development and sourcing questions",
+            "Shift sourcing between countries as tariffs change",
+            "Track production timelines and resolve delays"
+          ],
+          "levers": ["L1", "L4"]
+        }
+      ]
+    },
+    {
+      "name": "IT and Business Systems",
+      "about": "Supports SAP, the warehouse and transportation systems, EDI links with retailers, and reporting in Snowflake and Power BI or Qlik.",
+      "roles": [
+        {
+          "id": "bsa_sap", "title": "Business Systems Analyst (SAP)", "label": "Role Published, tasks Similar company",
+          "salary": [90000, 115000],
+          "tasks": [
+            "Triage SAP help desk tickets and solve what you can",
+            "Gather requirements for SAP changes and enhancements",
+            "Document business processes and design changes",
+            "Coordinate testing and user sign-off",
+            "Train users and write training materials"
+          ],
+          "levers": ["L5", "L6"]
+        },
+        {
+          "id": "edi_analyst", "title": "EDI Analyst", "label": "Role Published, tasks Similar company",
+          "salary": [70000, 90000],
+          "tasks": [
+            "Monitor daily EDI transactions with retailers (orders, ship notices, invoices)",
+            "Investigate and fix EDI errors and failed transmissions",
+            "Work with the EDI provider on mapping issues",
+            "Set up connections for new trading partners",
+            "Keep mapping specifications and partner documentation current"
+          ],
+          "levers": ["L3", "L4"]
+        },
+        {
+          "id": "bi_analyst", "title": "BI Analyst", "label": "Role Published, tasks Assumed",
+          "salary": [85000, 110000],
+          "tasks": [
+            "Build dashboards in Power BI or Qlik for finance and operations",
+            "Write SQL against Snowflake and SAP data",
+            "Clean and join retailer, ERP and warehouse data",
+            "Field ad hoc reporting requests"
+          ],
+          "levers": ["L3", "L4", "L5", "L6"]
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain and Sales",
+      "about": "These roles own the KPIs the back office feeds: forecast accuracy, inventory, fill rate and margin. Planning runs in SAP, with monthly S&OP meetings across Sales, Marketing and Finance.",
+      "roles": [
+        {
+          "id": "demand_planner", "title": "Demand Planner", "label": "Role and tasks Published",
+          "salary": [75000, 95000],
+          "tasks": [
+            "Lead monthly demand forecasts by customer and product, gathering and validating the data",
+            "Review statistical forecast models and analyze forecast error trends",
+            "Turn forecasts into supply plans and purchase orders to suppliers",
+            "Flag bottlenecks and excess inventory, and escalate forecast issues to senior management",
+            "Take part in monthly S&OP meetings with Marketing, Sales and Finance",
+            "Run root-cause analysis and process reporting"
+          ],
+          "levers": ["L5", "L4"]
+        },
+        {
+          "id": "category_manager", "title": "Category Manager", "label": "Role and tasks Published",
+          "salary": [100000, 130000],
+          "tasks": [
+            "Track sales data, market trends and competitors to find growth opportunities",
+            "Shape product assortments for customers",
+            "Do cost analysis and negotiate costs with overseas vendors",
+            "Set cost targets and communicate customer pricing",
+            "Work with supply chain on stock levels to cut excess inventory and stockouts",
+            "Plan product launches and promotions with marketing and sales"
+          ],
+          "levers": ["L1", "L6", "L5"]
+        }
+      ]
+    }
+  ]
+}
