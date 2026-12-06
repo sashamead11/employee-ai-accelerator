@@ -15,8 +15,12 @@ assert.equal(checkUseCase({ ...base, data_type_ids: ["retailer_deductions"] }, c
 const swapped = checkUseCase({ ...base, tool_id: "public_free", data_type_ids: ["forecasts_budgets"] }, company);
 assert.equal(swapped.tool_id, "claude_enterprise");
 assert.equal(swapped.flag, "yellow");
-// Unknown tool is red.
-assert.equal(checkUseCase({ ...base, tool_id: "some_plugin" }, company).flag, "red");
+// Unknown tool needs approval first (yellow), and supervised automations need AI Office approval (yellow).
+assert.equal(checkUseCase({ ...base, tool_id: "some_plugin" }, company).flag, "yellow");
+assert.equal(checkUseCase({ ...base, tool_id: "supervised_automation", kind: "bigger_bet", fit: "automate" }, company).flag, "yellow");
+assert.equal(checkUseCase({ ...base, guidelines: [11] }, company).flag, "yellow");
+// A supervised automation with Restricted data is still red.
+assert.equal(checkUseCase({ ...base, tool_id: "supervised_automation", data_type_ids: ["payroll"] }, company).flag, "red");
 // Citing guideline 8 means red.
 assert.equal(checkUseCase({ ...base, guidelines: [8] }, company).flag, "red");
 // Unknown lever becomes Time only.
@@ -24,7 +28,9 @@ assert.equal(checkUseCase({ ...base, kpi_lever_id: "L9" }, company).kpi_name, "T
 // The rule check never lowers a flag.
 assert.equal(checkUseCase({ ...base, flag: "red", compliant_alternative: "x" }, company).flag, "red");
 
-// Math matches the How It Works example: 10 h, high fit -> 3 to 5 h; $65K-$75K -> about $6K-$10K.
+// % of week converts at 40 h. Over 100% is rejected.
+assert.ok(validateSurvey({ role_id: "edi_analyst", region: "US", tasks: [{ label: "a", pct: 60 }, { label: "b", pct: 50 }], data_types: [] }, company).length > 0);
+// Math matches the How It Works example: 25% of 40 h = 10 h, high fit -> 3 to 5 h; $65K-$75K -> about $6K-$10K.
 const cb = samples.find((s) => s.id === "sample-chargebacks");
 const p = processResponse(cb.survey, cb.raw, company);
 assert.equal(p.use_cases[0].hours_low, 3);

@@ -11,27 +11,31 @@
     "tasks": [
      {
       "label": "Dispute invalid claims and get them reversed",
-      "hours": 10,
+      "hours": 10.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 25
      },
      {
       "label": "Analyze chargebacks and prepare credit memos for the top 10 customers",
-      "hours": 8,
+      "hours": 8.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 20
      },
      {
       "label": "Keep a schedule of open chargebacks with status and challenges",
-      "hours": 4,
+      "hours": 4.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 10
      },
      {
       "label": "Coordinate with Sales, Accounts Payable and division presidents",
-      "hours": 3,
+      "hours": 3.2,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 8
      }
     ],
     "data_types": [
@@ -163,27 +167,31 @@
     "tasks": [
      {
       "label": "Build short- and long-term forecasts by department and entity, including payroll and headcount",
-      "hours": 12,
+      "hours": 12.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 30
      },
      {
       "label": "Query large datasets in SQL and Snowflake to find business trends",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Define, track and present KPIs",
-      "hours": 5,
+      "hours": 4.8,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 12
      },
      {
       "label": "Build interactive dashboards in Power BI or Qlik",
-      "hours": 5,
+      "hours": 4.8,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 12
      }
     ],
     "data_types": [
@@ -312,27 +320,31 @@
     "tasks": [
      {
       "label": "Support recruiting and hiring for the distribution center",
-      "hours": 10,
+      "hours": 10.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 25
      },
      {
       "label": "Run background, criminal, credit and reference checks on new hires",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Onboard new employees and help plan training",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Answer manager and employee questions and escalate issues",
-      "hours": 8,
+      "hours": 8.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 20
      }
     ],
     "data_types": [
@@ -458,27 +470,31 @@
     "tasks": [
      {
       "label": "Review and reconcile invoices daily in Concur",
-      "hours": 10,
+      "hours": 10.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 25
      },
      {
       "label": "Create purchase orders in SAP, including capital project orders",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Set up and maintain vendor records",
-      "hours": 3,
+      "hours": 3.2,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 8
      },
      {
       "label": "Negotiate pricing with existing vendors and onboard new ones",
-      "hours": 3,
+      "hours": 3.2,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 8
      }
     ],
     "data_types": [
@@ -601,27 +617,31 @@
     "tasks": [
      {
       "label": "Negotiate product costs with factories",
-      "hours": 10,
+      "hours": 10.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 25
      },
      {
       "label": "Shift sourcing between countries as tariffs change",
-      "hours": 8,
+      "hours": 8.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 20
      },
      {
       "label": "Track production timelines and resolve delays",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Find, vet and manage factories, mostly in China",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      }
     ],
     "data_types": [
@@ -752,27 +772,31 @@
     "tasks": [
      {
       "label": "Investigate and fix EDI errors and failed transmissions",
-      "hours": 12,
+      "hours": 12.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 30
      },
      {
       "label": "Monitor daily EDI transactions with retailers (orders, ship notices, invoices)",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Work with the EDI provider on mapping issues",
-      "hours": 4,
+      "hours": 4.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 10
      },
      {
       "label": "Keep mapping specifications and partner documentation current",
-      "hours": 3,
+      "hours": 3.2,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 8
      }
     ],
     "data_types": [
@@ -896,27 +920,31 @@
     "tasks": [
      {
       "label": "Lead monthly demand forecasts by customer and product, gathering and validating the data",
-      "hours": 12,
+      "hours": 12.0,
       "custom": false,
-      "starred": true
+      "starred": true,
+      "pct": 30
      },
      {
       "label": "Review statistical forecast models and analyze forecast error trends",
-      "hours": 6,
+      "hours": 6.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 15
      },
      {
       "label": "Take part in monthly S&OP meetings with Marketing, Sales and Finance",
-      "hours": 4,
+      "hours": 4.0,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 10
      },
      {
       "label": "Flag bottlenecks and excess inventory, and escalate forecast issues to senior management",
-      "hours": 5,
+      "hours": 4.8,
       "custom": false,
-      "starred": false
+      "starred": false,
+      "pct": 12
      }
     ],
     "data_types": [

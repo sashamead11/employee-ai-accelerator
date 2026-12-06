@@ -50,7 +50,7 @@ Most of these come down to three things: the right tool, the right data, and a p
 8. **No AI decisions about people.** Don't use AI to screen, rank or score candidates or employees, or to recommend hiring, pay, promotion, discipline or termination. Drafting a job description or interview guide is fine.
 9. **Regulated claims get expert review.** Claims about safety, health, performance, the environment or finances need review by the right experts, whoever wrote them. Your company profile lists which claims apply.
 10. **A person reviews anything that leaves the company.** That includes customer replies, presentations, product listings, marketing copy and images. Don't generate images or voices of real people.
-11. **Ask before connecting anything.** Browser extensions, plugins, API keys, connections to company systems or partner portals, and agents that take actions (send emails, change orders, update records) need approval first.
+11. **Ask before connecting anything.** Browser extensions, plugins, API keys, connections to company systems or partner portals, and agents that take actions (send emails, change orders, update records) need approval first. An agent that meets guideline 12 is a quick approval, not a blocker: these are often the most valuable ideas.
 12. **Approved automations stay supervised.** Each one has a named owner, asks a person before it changes records, orders or prices or contacts anyone outside the company, logs what it did, and identifies itself as automated.
 13. **Report mistakes fast.** If Confidential or Restricted data goes into the wrong tool, tell IT Security within 24 hours. Quick self-reports are treated as a process fix, not a disciplinary matter.
 
@@ -60,7 +60,7 @@ If a guideline stands between you and a valuable idea, ask for a decision. Your 
 
 - use a tool that isn't approved
 - use Restricted data for a specific task
-- connect AI to another system, or run an agent that takes actions
+- connect AI to another system, or run an agent that takes actions (supervised agents that meet guideline 12 get a fast-track review)
 - roll out an AI workflow your whole team will use
 
 The request asks what the task is, who will use it, what data it touches and what it's worth in time or results. The most valuable ideas, and those that help several teams, are reviewed first. Work with licensed brands also needs the owner's approval (guideline 6).

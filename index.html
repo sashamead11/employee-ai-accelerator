@@ -4,89 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Employee AI Accelerator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // Set the theme before the page paints: saved choice, else the device setting.
+  (function () {
+    var saved = localStorage.getItem("eaa_theme");
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 <style>
-  :root {
-    --ink: #1d232b; --muted: #5b6573; --line: #dde2e8; --bg: #f6f7f9; --card: #fff;
-    --accent: #2f5d8a; --green: #1f7a4d; --green-bg: #e5f4ec; --yellow: #8a6200; --yellow-bg: #fbf1d6;
-    --red: #a63232; --red-bg: #f9e3e3;
+  :root, [data-theme=light] {
+    --ink: #0b0b0c; --muted: #5d6068; --line: #e3e3e6; --bg: #f4f4f2; --card: #ffffff; --soft: #f0f0ee;
+    --accent: #0b0b0c; --accent-ink: #ffffff; --link: #0b0b0c;
+    --green: #157347; --green-bg: #e3f3ea; --yellow: #8a6200; --yellow-bg: #fbf0d2; --red: #b42318; --red-bg: #fde7e5;
+    --bar: #0b0b0c;
+  }
+  [data-theme=dark] {
+    --ink: #f5f5f3; --muted: #9a9ca3; --line: #26272b; --bg: #000000; --card: #0e0e10; --soft: #17171a;
+    --accent: #f5f5f3; --accent-ink: #000000; --link: #f5f5f3;
+    --green: #4ade80; --green-bg: #0f2a1a; --yellow: #facc15; --yellow-bg: #2a230b; --red: #f87171; --red-bg: #2c1212;
+    --bar: #f5f5f3;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
-  header { background: var(--card); border-bottom: 1px solid var(--line); }
-  .wrap { max-width: 940px; margin: 0 auto; padding: 0 18px; }
-  header .wrap { padding-top: 22px; padding-bottom: 14px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .tagline { margin: 0 0 10px; color: var(--muted); }
-  .company { font-size: 13px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; display: inline-block; }
-  nav { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 14px; }
-  nav button { border: 1px solid var(--line); background: var(--card); padding: 7px 12px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 14px; }
-  nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .status { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  main { padding: 20px 0 40px; }
+  html { background: var(--bg); }
+  body { margin: 0; font: 16px/1.5 "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  header { border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding-top: 28px; padding-bottom: 18px; }
+  .topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  h1 { font-size: clamp(40px, 9vw, 76px); line-height: .95; letter-spacing: -0.035em; font-weight: 800; margin: 18px 0 12px; }
+  .tagline { margin: 0 0 14px; color: var(--muted); font-size: 18px; max-width: 640px; }
+  .company { font-size: 13px; color: var(--muted); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+  nav button, .themebtn { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; }
+  nav button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .themebtn { padding: 6px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+  .status { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  main { padding: 24px 0 40px; }
   section.view { display: none; }
   section.view.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
-  h2 { font-size: 20px; margin: 0 0 10px; }
-  h3 { font-size: 16px; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 14px; }
+  h2 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; font-weight: 700; margin: 0 0 10px; }
+  h3 { font-size: 18px; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin: 26px 0 10px; }
   label { cursor: pointer; }
-  select, input[type=text], input[type=number] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  select, input[type=text], input[type=number] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
   select { max-width: 100%; }
-  .q { margin-bottom: 18px; }
-  .q > .qt { font-weight: 600; margin-bottom: 6px; }
+  .q { margin-bottom: 22px; }
+  .q > .qt { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
   .hint { font-size: 13px; color: var(--muted); }
-  .task { display: grid; grid-template-columns: 24px 1fr 76px 64px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--bg); }
-  .task input[type=number] { width: 70px; }
-  .task .star { font-size: 13px; color: var(--muted); white-space: nowrap; }
-  .custom { display: grid; grid-template-columns: 1fr 76px; gap: 8px; margin-top: 8px; }
-  .dt-group { margin: 8px 0; }
-  .dt-group .cat { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-  .dt { display: block; padding: 2px 0; font-size: 15px; }
+  .task { display: grid; grid-template-columns: 24px 1fr 92px auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .pctbox { display: flex; align-items: center; gap: 4px; }
+  .pctbox input { width: 64px; }
+  .star { font-size: 13px; color: var(--muted); white-space: nowrap; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .star.on { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow); font-weight: 600; }
+  .custom { display: grid; grid-template-columns: 1fr 92px; gap: 8px; margin-top: 8px; }
+  .pcttotal { font-size: 13px; margin-top: 8px; color: var(--muted); }
+  .pcttotal.over { color: var(--red); font-weight: 600; }
+  .dt-group { margin: 10px 0; }
+  .dt-group .cat { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .dt { display: block; padding: 3px 0; font-size: 15px; }
   .partner { font-size: 12px; color: var(--yellow); }
-  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; cursor: pointer; }
-  .btn.secondary { background: var(--card); color: var(--accent); border: 1px solid var(--accent); }
-  .btn.small { padding: 5px 10px; font-size: 13px; }
-  .btn:disabled { opacity: .6; cursor: wait; }
-  .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .error { color: var(--red); margin-top: 8px; }
-  .notice { background: var(--yellow-bg); border: 1px solid #ecd9a4; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; }
-  .pill { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; }
+  .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.small { padding: 6px 12px; font-size: 13px; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .error { color: var(--red); margin-top: 10px; }
+  .notice { background: var(--yellow-bg); color: var(--ink); border: 1px solid var(--yellow); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
   .pill.green { background: var(--green-bg); color: var(--green); }
   .pill.yellow { background: var(--yellow-bg); color: var(--yellow); }
   .pill.red { background: var(--red-bg); color: var(--red); }
-  .tag { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); margin-right: 4px; }
+  .pill.bet { background: var(--accent); color: var(--accent-ink); }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); margin: 0 4px 4px 0; }
   .uc { border-left: 4px solid var(--line); }
-  .uc.green { border-left-color: var(--green); } .uc.yellow { border-left-color: #d9a400; } .uc.red { border-left-color: var(--red); }
-  .uc .meta { margin: 6px 0 10px; }
-  .uc dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 10px; margin: 10px 0; font-size: 14px; }
+  .uc.green { border-left-color: var(--green); } .uc.yellow { border-left-color: var(--yellow); } .uc.red { border-left-color: var(--red); }
+  .uc .meta { margin: 8px 0 10px; }
+  .uc dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 12px 0; font-size: 14px; }
   .uc dt { color: var(--muted); }
   .uc dd { margin: 0; }
-  .prompt { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 14px; white-space: pre-wrap; }
+  .prompt { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 14px; white-space: pre-wrap; }
   .math { font-size: 13px; color: var(--muted); }
-  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-  .stat .n { font-size: 22px; font-weight: 700; }
-  .stat .l { font-size: 13px; color: var(--muted); }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 600; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
   td.num, th.num { text-align: right; white-space: nowrap; }
   .scroll { overflow-x: auto; }
+  .progress { margin-top: 16px; display: none; }
+  .progress.on { display: block; }
+  .track { height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--bar); border-radius: 999px; transition: width .6s ease; }
+  .stage { font-size: 14px; margin-top: 8px; font-weight: 600; }
+  .stage span { color: var(--muted); font-weight: 400; }
   footer { font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
-  a { color: var(--accent); }
+  a { color: var(--link); }
   @media (max-width: 600px) {
-    .task { grid-template-columns: 22px 1fr 70px; }
-    .task .star { grid-column: 2 / 4; }
+    .task { grid-template-columns: 22px 1fr 86px; }
+    .task .star { grid-column: 2 / 4; justify-self: start; }
     .uc dl { grid-template-columns: 1fr; }
     .uc dt { margin-top: 6px; }
+    .hide-sm { display: none; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>Employee AI Accelerator</h1>
-    <p class="tagline">Find the highest-value AI work across a company in a week, and know what can ship Monday.</p>
-    <span class="company" id="companyLine">Demo company: loading…</span>
+    <div class="topline"><span>Employee AI Accelerator</span><button class="themebtn" id="themeBtn" type="button">Dark mode</button></div>
+    <h1>Find the AI work worth doing.</h1>
+    <p class="tagline">The highest-value AI work across a company in a week: what ships Monday, and which agents to build next.</p>
+    <div class="company" id="companyLine">Demo company: loading…</div>
     <nav>
       <button data-view="survey" class="active">Take the survey</button>
       <button data-view="plan">Your plan</button>
@@ -119,10 +154,11 @@
       </div>
       <div class="q">
         <div class="qt">3. Your tasks</div>
-        <div class="hint">Pick up to five, enter hours per week for each, and star the one you'd most like to hand off.</div>
+        <div class="hint">Pick up to five and say roughly what share of your work week each takes. Optional: star the one you'd most like help with.</div>
         <div id="tasks"></div>
-        <div class="hint" style="margin-top:10px">Something missing? Add your own (counts toward the five):</div>
-        <div class="custom"><input type="text" id="custom1" maxlength="200" placeholder="Describe a task, no confidential details"><input type="number" id="custom1h" min="1" max="60" placeholder="h/wk"></div>
+        <div class="hint" style="margin-top:12px">Something missing? Add your own (counts toward the five):</div>
+        <div class="custom"><input type="text" id="custom1" maxlength="200" placeholder="Describe a task, no confidential details"><span class="pctbox"><input type="number" id="custom1p" min="1" max="100" placeholder="%">%</span></div>
+        <div class="pcttotal" id="pctTotal"></div>
       </div>
       <div class="q">
         <div class="qt">4. Data you work with</div>
@@ -134,11 +170,15 @@
         <label class="dt"><input type="checkbox" name="aitool" value="Company AI assistant"> Company AI assistant</label>
         <label class="dt"><input type="checkbox" name="aitool" value="AI in software I already use"> AI features in software I already use</label>
         <label class="dt"><input type="checkbox" name="aitool" value="Public AI tools"> Public AI tools on a personal account</label>
-        <div style="margin-top:6px">How often?
+        <div style="margin-top:8px">How often?
           <select id="freq"><option value="never">Never</option><option value="tried">Tried it</option><option value="weekly">Weekly</option><option value="daily">Daily</option></select>
         </div>
       </div>
       <button class="btn" id="submitBtn" type="submit">Get my use cases</button>
+      <div class="progress" id="progress">
+        <div class="track"><div class="fill" id="progressFill"></div></div>
+        <div class="stage" id="progressStage"></div>
+      </div>
       <div class="error" id="formError"></div>
     </form>
   </section>
@@ -164,16 +204,16 @@
     <div class="card">
       <h2>How it works</h2>
       <ol>
-        <li><strong>Survey.</strong> The employee picks a role, chooses tasks with weekly hours, and says what kinds of data they work with.</li>
-        <li><strong>Use cases.</strong> Claude reads the Employee AI Guidelines, the company profile and the answers, and suggests use cases, each with a tool, a flag, the KPI it moves and a starter prompt.</li>
+        <li><strong>Survey.</strong> The employee picks a role, chooses tasks with the share of the week each takes, and says what kinds of data they work with.</li>
+        <li><strong>Use cases.</strong> Claude reads the Employee AI Guidelines, the company profile and the answers. It returns quick wins the person can start Monday, and bigger bets where an agent runs the whole workflow and a person approves.</li>
         <li><strong>Rule check.</strong> Code double-checks each suggestion against the profile's tool and data rules, and raises the flag if Claude was too lenient. It never lowers one.</li>
-        <li><strong>Personal plan.</strong> The employee sees their use cases, the first step for any yellow flag, and a compliant alternative for any red one.</li>
-        <li><strong>Leadership view.</strong> Answers are saved without names. The page leads with the top opportunities ranked by estimated value, then shows dollar ranges by department, the KPIs the work could move, and what's blocking value.</li>
+        <li><strong>Personal plan.</strong> The employee sees their use cases, the first step for any yellow flag, and an allowed-today version for any red one. Bigger bets go to the AI Office with one tap.</li>
+        <li><strong>Leadership view.</strong> Answers are saved without names. The page leads with the bigger bets ranked by estimated value and the decisions that unlock them, then what ships Monday.</li>
       </ol>
       <h3>Flags</h3>
-      <p><span class="pill green">Green</span> ship now · <span class="pill yellow">Yellow</span> one fix first · <span class="pill red">Red</span> needs a decision. A red flag always comes with a compliant version or a request to the AI Office.</p>
-      <h3>Hours and value</h3>
-      <p>Claude only judges how well AI fits a task. Code does the arithmetic: task hours per week × the share of time AI can take for that fit (high 30–50%, medium 15–30%, low 5–15%). Leadership sees dollars: hours × 46 weeks × (salary midpoint × 1.3 ÷ 2,080). Red use cases count zero until approved. All bands and rates are Assumed; the real measure is a 30-day check-in.</p>
+      <p><span class="pill green">Green</span> ship now · <span class="pill yellow">Yellow</span> one fix first, such as AI Office approval for a supervised agent · <span class="pill red">Red</span> needs a decision: Restricted data or AI decisions about people. A red flag always comes with an allowed-today version.</p>
+      <h3>Time and value</h3>
+      <p>Task time is asked as a share of the week and converted at a 40-hour week. Claude only judges how well AI fits a task. Code does the arithmetic: task hours × the share AI can take (automate 50–80%, high 30–50%, medium 15–30%, low 5–15%). Leadership sees dollars: hours × 46 weeks × (salary midpoint × 1.3 ÷ 2,080). Red use cases count zero until approved. All bands and rates are Assumed; the real measure is a 30-day check-in.</p>
       <p class="hint">Adoption levels adapted from Tenex's public <a href="https://www.tenex.co/playbooks/build-an-ai-strategy-that-works" target="_blank" rel="noopener">AI strategy playbook</a>.</p>
       <p class="hint"><a href="config/guidelines.md" target="_blank">Read the Employee AI Guidelines</a> · <a href="config/companies/housewares-650m.json" target="_blank">Read the company profile</a></p>
     </div>
@@ -185,19 +225,30 @@
 </footer>
 
 <script type="module">
-import { allRoles, findRole, processResponse, rollup, validateSurvey, fmtMoney, fmtHours, ADOPTION_LEVELS, GUIDELINE_NAMES, CATEGORY_ORDER } from "./lib/logic.js";
+import { findRole, processResponse, rollup, validateSurvey, fmtMoney, fmtHours, ADOPTION_LEVELS, CATEGORY_ORDER } from "./lib/logic.js";
 
-const STORE = "eaa_responses_v1";
+const STORE = "eaa_responses_v2";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const hrs = (a, b) => (a === b ? `${fmtHours(a)} h` : `${fmtHours(a)}–${fmtHours(b)} h`);
 const money = (a, b) => (a === b ? fmtMoney(a) : `${fmtMoney(a)}–${fmtMoney(b)}`);
 const flagName = { green: "Green · ship now", yellow: "Yellow · one fix first", red: "Red · needs a decision" };
+const kindName = { quick_win: "Quick win", bigger_bet: "Bigger bet" };
 
 let company, samples = [], live = false, current = null;
 
 const loadLocal = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
 const saveLocal = (arr) => localStorage.setItem(STORE, JSON.stringify(arr));
+
+// ---------- theme ----------
+function paintThemeBtn() { $("themeBtn").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode"; }
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("eaa_theme", next);
+  paintThemeBtn();
+});
+paintThemeBtn();
 
 // ---------- navigation ----------
 function show(view) {
@@ -222,39 +273,62 @@ function buildSurvey() {
 
   $("sampleButtons").innerHTML += samples.map((s, i) => `<button type="button" class="btn small secondary" data-sample="${i}">${esc(s.name.replace("Sample: ", ""))}</button>`).join("");
   document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
-    const s = samples[Number(b.dataset.sample)];
-    current = { ...s };
+    current = { ...samples[Number(b.dataset.sample)] };
     renderPlan();
     show("plan");
   }));
+  $("custom1p").addEventListener("input", updatePctTotal);
   $("surveyForm").addEventListener("submit", submitSurvey);
 }
 
+let starred = null; // index of the starred task, or "custom", or null
 function renderTasks() {
   const role = findRole(company, $("role").value);
+  starred = null;
   $("roleLabel").textContent = role ? `${role.department} · ${role.label}` : "";
   $("tasks").innerHTML = role ? role.tasks.map((t, i) => `<div class="task">
       <input type="checkbox" name="task" value="${i}" id="t${i}">
       <label for="t${i}">${esc(t)}</label>
-      <input type="number" min="1" max="60" placeholder="h/wk" data-hours="${i}" aria-label="Hours per week">
-      <label class="star"><input type="radio" name="star" value="${i}"> ★ hand off</label>
+      <span class="pctbox"><input type="number" min="1" max="100" placeholder="%" data-pct="${i}" aria-label="Share of your week">%</span>
+      <button type="button" class="star" data-star="${i}" aria-pressed="false">★ most want help with</button>
     </div>`).join("") : "";
-  document.querySelectorAll("[data-hours]").forEach((inp) => inp.addEventListener("input", () => {
-    $(`t${inp.dataset.hours}`).checked = Number(inp.value) > 0;
+  document.querySelectorAll("[data-pct]").forEach((inp) => inp.addEventListener("input", () => {
+    $(`t${inp.dataset.pct}`).checked = Number(inp.value) > 0;
+    updatePctTotal();
   }));
+  document.querySelectorAll("input[name=task]").forEach((c) => c.addEventListener("change", updatePctTotal));
+  // Tapping the star again clears it. Only one task can be starred.
+  document.querySelectorAll("[data-star]").forEach((b) => b.addEventListener("click", () => {
+    const i = b.dataset.star;
+    starred = starred === i ? null : i;
+    document.querySelectorAll("[data-star]").forEach((x) => {
+      const on = x.dataset.star === starred;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", String(on));
+    });
+    if (starred !== null) $(`t${i}`).checked = true;
+  }));
+  updatePctTotal();
+}
+
+function updatePctTotal() {
+  let total = 0;
+  document.querySelectorAll("input[name=task]:checked").forEach((c) => { total += Number(document.querySelector(`[data-pct="${c.value}"]`).value) || 0; });
+  if ($("custom1").value.trim()) total += Number($("custom1p").value) || 0;
+  const el = $("pctTotal");
+  el.textContent = total ? `${total}% of your week (about ${fmtHours(Math.round(total * 0.4 * 2) / 2)} h of a 40-hour week)${total > 100 ? ": that's more than 100%" : ""}` : "";
+  el.classList.toggle("over", total > 100);
 }
 
 function readSurvey() {
   const role = findRole(company, $("role").value);
-  const star = document.querySelector("input[name=star]:checked")?.value;
   const tasks = [];
   if (role) document.querySelectorAll("input[name=task]:checked").forEach((c) => {
     const i = Number(c.value);
-    tasks.push({ label: role.tasks[i], hours: Number(document.querySelector(`[data-hours="${i}"]`).value) || 0, custom: false, starred: String(i) === star });
+    tasks.push({ label: role.tasks[i], pct: Number(document.querySelector(`[data-pct="${i}"]`).value) || 0, custom: false, starred: String(i) === starred });
   });
   const ct = $("custom1").value.trim();
-  if (ct) tasks.push({ label: ct, hours: Number($("custom1h").value) || 0, custom: true, starred: false });
-  if (tasks.length && !tasks.some((t) => t.starred)) tasks[0].starred = true;
+  if (ct) tasks.push({ label: ct, pct: Number($("custom1p").value) || 0, custom: true, starred: false });
   return {
     role_id: $("role").value,
     region: document.querySelector("input[name=region]:checked").value,
@@ -263,6 +337,35 @@ function readSurvey() {
     ai_tools: [...document.querySelectorAll("input[name=aitool]:checked")].map((c) => c.value),
     ai_frequency: $("freq").value,
   };
+}
+
+// ---------- progress bar ----------
+const STAGES = [
+  [0, "Reading your answers"],
+  [12, "Matching your tasks to AI"],
+  [35, "Designing bigger bets"],
+  [60, "Checking the guidelines"],
+  [80, "Estimating time and value"],
+];
+let progressTimer = null;
+function startProgress() {
+  const t0 = Date.now();
+  $("progress").classList.add("on");
+  const tick = () => {
+    const s = (Date.now() - t0) / 1000;
+    const pct = Math.min(92, 100 * (1 - Math.exp(-s / 9))); // eases toward 92% while waiting
+    $("progressFill").style.width = `${pct}%`;
+    const stage = [...STAGES].reverse().find(([p]) => pct >= p)[1];
+    $("progressStage").innerHTML = `${esc(stage)}… <span>${Math.round(s)}s · usually 10 to 20 seconds</span>`;
+  };
+  tick();
+  progressTimer = setInterval(tick, 400);
+}
+function stopProgress(ok) {
+  clearInterval(progressTimer);
+  $("progressFill").style.width = ok ? "100%" : "0%";
+  if (ok) $("progressStage").textContent = "Done";
+  setTimeout(() => { $("progress").classList.remove("on"); $("progressFill").style.width = "0%"; }, ok ? 500 : 0);
 }
 
 async function submitSurvey(e) {
@@ -274,7 +377,9 @@ async function submitSurvey(e) {
 
   if (!live) return fallbackToSample(survey, "Live mode isn't connected yet.");
   const btn = $("submitBtn");
-  btn.disabled = true; btn.textContent = "Claude is reading your answers…";
+  btn.disabled = true; btn.textContent = "Claude is working…";
+  startProgress();
+  let ok = false;
   try {
     const r = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(survey) });
     const data = await r.json().catch(() => ({}));
@@ -283,6 +388,7 @@ async function submitSurvey(e) {
       $("formError").textContent = data.message || "Something went wrong. Please try again.";
       return;
     }
+    ok = true;
     const resp = { id: `live-${Date.now()}`, source: "live", survey, raw: data.raw, ai_office_confirmed: [], model: data.model, at: new Date().toISOString() };
     // Saved without names. Custom task text goes to Claude but isn't saved.
     const saved = { ...resp, survey: { ...survey, tasks: survey.tasks.map((t) => (t.custom ? { ...t, label: "Custom task" } : t)) } };
@@ -293,6 +399,7 @@ async function submitSurvey(e) {
   } catch {
     $("formError").textContent = "Couldn't reach the server. Try a sample employee.";
   } finally {
+    stopProgress(ok);
     btn.disabled = false; btn.textContent = "Get my use cases";
   }
 }
@@ -306,49 +413,55 @@ function fallbackToSample(survey, why) {
 }
 
 // ---------- personal plan ----------
+function ucCard(u, i) {
+  const confirmed = (current.ai_office_confirmed || []).includes(i);
+  return `<div class="card uc ${u.flag}">
+    ${u.kind === "bigger_bet" ? `<span class="pill bet">Bigger bet</span> ` : ""}<span class="pill ${u.flag}">${flagName[u.flag]}</span>
+    <h3 style="margin-top:10px">${esc(u.title)}</h3>
+    <div class="meta"><span class="tag">${esc(u.kpi_name)}${u.kpi_type !== "none" ? ` · ${u.kpi_type}` : ""}</span><span class="tag">Level ${u.adoption_level}: ${esc(ADOPTION_LEVELS[u.adoption_level] || "")}</span></div>
+    <p>${esc(u.what_to_do)}</p>
+    <dl>
+      <dt>Task</dt><dd>${esc(u.task_label_private || u.task_label)}</dd>
+      <dt>Tool</dt><dd>${esc(u.tool_name)}</dd>
+      <dt>Data</dt><dd>${esc(u.category)}</dd>
+      <dt>Time saved</dt><dd>${u.blocked ? `0 h until approved (${hrs(u.hours_low, u.hours_high)} a week once it is)` : `${hrs(u.hours_low, u.hours_high)} a week`}
+        <div class="math">${u.task_pct}% of your week (about ${fmtHours(Math.round(u.task_hours * 2) / 2)} h) × ${Math.round(u.band[0] * 100)}–${Math.round(u.band[1] * 100)}% (${u.fit} fit: ${esc(u.fit_reason)})</div></dd>
+      ${u.kpi_how ? `<dt>KPI it moves</dt><dd>${esc(u.kpi_how)}</dd>` : ""}
+      <dt>Why this flag</dt><dd>${esc(u.flag_reason)}${u.guidelines.length ? ` <span class="hint">(guideline ${u.guidelines.join(", ")})</span>` : ""}</dd>
+      ${u.first_step ? `<dt>Do this first</dt><dd>${esc(u.first_step)}</dd>` : ""}
+      ${u.compliant_alternative ? `<dt>Allowed today</dt><dd>${esc(u.compliant_alternative)}</dd>` : ""}
+      ${u.rule_notes.length ? `<dt>Rule check</dt><dd>${u.rule_notes.map(esc).join(" ")}</dd>` : ""}
+    </dl>
+    <div class="hint">${u.kind === "bigger_bet" ? "Prompt to scope it" : "Starter prompt"}</div>
+    <div class="prompt">${esc(u.starter_prompt)}</div>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+      <button class="btn small secondary" data-copy="${i}" type="button">Copy prompt</button>
+      ${u.suggest_ai_office ? (confirmed ? `<span class="hint">Sent to the ${esc(company.ai_owner.name)}.</span>` : `<button class="btn small" data-office="${i}" type="button">Send to the ${esc(company.ai_owner.name)}</button>`) : ""}
+    </div>
+  </div>`;
+}
+
 function renderPlan() {
   const p = processResponse(current.survey, current.raw, company);
   const t = p.totals;
   const isSample = current.source === "sample";
+  const idx = p.use_cases.map((u, i) => [u, i]);
+  const quick = idx.filter(([u]) => u.kind !== "bigger_bet");
+  const bets = idx.filter(([u]) => u.kind === "bigger_bet");
   let html = "";
   if (current.fallbackNote) html += `<div class="notice">${esc(current.fallbackNote)}</div>`;
   html += `<div class="card"><h2>${isSample ? esc(current.name) : "Your AI plan"}</h2>
     <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)}${isSample ? " · sample employee" : ""}</p>
     <p>${esc(current.raw.note_for_employee)}</p>
     <div class="summary">
-      <div class="stat"><div class="n">${hrs(t.hours_low, t.hours_high)}</div><div class="l">a week you could free up, of ${fmtHours(t.surveyed_hours)} h surveyed</div></div>
-      <div class="stat"><div class="n">${p.use_cases.filter((u) => u.flag === "green").length} of ${p.use_cases.length}</div><div class="l">ideas you can start today</div></div>
-      ${t.blocked_high ? `<div class="stat"><div class="n">${hrs(t.blocked_low, t.blocked_high)}</div><div class="l">more a week waiting on a decision</div></div>` : ""}
+      <div class="stat"><div class="n">${hrs(t.quick_low, t.quick_high)}</div><div class="l">a week from quick wins you can start Monday</div></div>
+      ${bets.length ? `<div class="stat"><div class="n">${hrs(t.bet_low, t.bet_high)}</div><div class="l">more a week from bigger bets, once the ${esc(company.ai_owner.name)} approves</div></div>` : ""}
+      ${t.blocked_high ? `<div class="stat"><div class="n">${hrs(t.blocked_low, t.blocked_high)}</div><div class="l">a week waiting on a decision</div></div>` : ""}
     </div>
-    ${t.check_this ? `<p class="notice" style="margin-top:12px">Check this: the estimate is more than a quarter of your surveyed hours. AI may be overestimating, or may not understand the work. High numbers get reviewed, not blocked.</p>` : ""}
+    ${t.check_this ? `<p class="notice" style="margin-top:12px">Check this: the quick wins alone come to more than a quarter of the time you surveyed. AI may be overestimating, or may not understand the work. High numbers get reviewed, not blocked.</p>` : ""}
   </div>`;
-  p.use_cases.forEach((u, i) => {
-    const confirmed = (current.ai_office_confirmed || []).includes(i);
-    html += `<div class="card uc ${u.flag}">
-      <span class="pill ${u.flag}">${flagName[u.flag]}</span>
-      <h3 style="margin-top:8px">${esc(u.title)}</h3>
-      <div class="meta"><span class="tag">${esc(u.kpi_name)}${u.kpi_type !== "none" ? ` · ${u.kpi_type}` : ""}</span><span class="tag">Level ${u.adoption_level}: ${esc(ADOPTION_LEVELS[u.adoption_level] || "")}</span></div>
-      <p>${esc(u.what_to_do)}</p>
-      <dl>
-        <dt>Task</dt><dd>${esc(u.task_label_private || u.task_label)}</dd>
-        <dt>Tool</dt><dd>${esc(u.tool_name)}</dd>
-        <dt>Data</dt><dd>${esc(u.category)}</dd>
-        <dt>Time saved</dt><dd>${u.blocked ? `0 h until approved (${hrs(u.hours_low, u.hours_high)} a week once it is)` : `${hrs(u.hours_low, u.hours_high)} a week`}
-          <div class="math">${fmtHours(u.task_hours)} h/week × ${Math.round(u.band[0] * 100)}–${Math.round(u.band[1] * 100)}% (${u.fit} fit: ${esc(u.fit_reason)})</div></dd>
-        ${u.kpi_how ? `<dt>KPI it moves</dt><dd>${esc(u.kpi_how)}</dd>` : ""}
-        <dt>Why this flag</dt><dd>${esc(u.flag_reason)}${u.guidelines.length ? ` <span class="hint">(guideline ${u.guidelines.join(", ")})</span>` : ""}</dd>
-        ${u.first_step ? `<dt>Do this first</dt><dd>${esc(u.first_step)}</dd>` : ""}
-        ${u.compliant_alternative ? `<dt>Allowed today</dt><dd>${esc(u.compliant_alternative)}</dd>` : ""}
-        ${u.rule_notes.length ? `<dt>Rule check</dt><dd>${u.rule_notes.map(esc).join(" ")}</dd>` : ""}
-      </dl>
-      <div class="hint">Starter prompt</div>
-      <div class="prompt">${esc(u.starter_prompt)}</div>
-      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap">
-        <button class="btn small secondary" data-copy="${i}" type="button">Copy prompt</button>
-        ${u.suggest_ai_office ? (confirmed ? `<span class="hint">Sent to the ${esc(company.ai_owner.name)}.</span>` : `<button class="btn small" data-office="${i}" type="button">Suggested for the ${esc(company.ai_owner.name)}: send it</button>`) : ""}
-      </div>
-    </div>`;
-  });
+  if (quick.length) html += `<div class="section-title">Ship Monday</div>` + quick.map(([u, i]) => ucCard(u, i)).join("");
+  if (bets.length) html += `<div class="section-title">Bigger bets: let an agent run it</div>` + bets.map(([u, i]) => ucCard(u, i)).join("");
   html += `<p class="hint">Adoption levels adapted from Tenex's public AI strategy playbook. ${current.model ? `Generated by ${esc(current.model)}.` : ""}</p>`;
   $("planBody").innerHTML = html;
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
@@ -373,43 +486,51 @@ function renderLeaders() {
   const R = rollup(responses, company);
   const va = company.value_assumptions;
   const T = R.totals;
-  const flagCount = (f) => R.rows.filter((r) => r.flag === f).length;
+  const sumV = (rows, k) => rows.filter((r) => !r.blocked).reduce((s, r) => s + r[k], 0);
+  const sample = (r) => (r.source === "sample" ? ` <span class="tag">sample</span>` : "");
 
   let h = `<div class="summary" style="margin-bottom:14px">
-    <div class="stat"><div class="n">${money(T.value_low, T.value_high)}</div><div class="l">a year in freed capacity, green and yellow ideas</div></div>
-    <div class="stat"><div class="n">${money(T.blocked_low, T.blocked_high)}</div><div class="l">more behind red flags, waiting on a decision</div></div>
-    <div class="stat"><div class="n">${flagCount("green")} / ${flagCount("yellow")} / ${flagCount("red")}</div><div class="l">ideas green / yellow / red, from ${T.responses} people</div></div>
+    <div class="stat"><div class="n">${money(sumV(R.bets, "value_low"), sumV(R.bets, "value_high"))}</div><div class="l">a year from ${R.bets.length} bigger bet${R.bets.length === 1 ? "" : "s"}, once the ${esc(company.ai_owner.name)} approves</div></div>
+    <div class="stat"><div class="n">${money(sumV(R.shipMonday, "value_low"), sumV(R.shipMonday, "value_high"))}</div><div class="l">a year from ${R.shipMonday.length} quick win${R.shipMonday.length === 1 ? "" : "s"} that ship Monday</div></div>
+    <div class="stat"><div class="n">${money(T.value_low, T.value_high)}</div><div class="l">a year in all, from ${T.responses} people${T.blocked_high ? ` (plus ${money(T.blocked_low, T.blocked_high)} behind red flags)` : ""}</div></div>
   </div>`;
 
-  h += `<div class="card"><h2>Top opportunities, ranked by value</h2><div class="scroll"><table>
-    <tr><th>#</th><th>Use case</th><th>Who</th><th>KPI</th><th>Flag</th><th class="num">Value / year</th></tr>
-    ${R.top.slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.title)}${r.source === "sample" ? ` <span class="tag">sample</span>` : ""}</td><td>${esc(r.role)}</td>
-      <td>${esc(r.kpi_name)}${r.kpi_type !== "none" ? ` <span class="hint">(${r.kpi_type})</span>` : ""}</td><td><span class="pill ${r.flag}">${r.flag}</span></td>
-      <td class="num">${money(r.value_low, r.value_high)}${r.blocked ? `<div class="hint">blocked</div>` : ""}</td></tr>`).join("")}
-  </table></div><p class="hint">Ties break toward green: tight, surgical wins build momentum.</p></div>`;
+  h += `<div class="card"><h2>Bigger bets: the agent roadmap</h2><div class="scroll"><table>
+    <tr><th>#</th><th>Agent or workflow</th><th class="hide-sm">Who</th><th>KPI</th><th>Decision that unlocks it</th><th class="num">Value / year</th></tr>
+    ${R.bets.length ? R.bets.slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.title)}${sample(r)}</td><td class="hide-sm">${esc(r.role)}</td>
+      <td>${esc(r.kpi_name)}${r.kpi_type !== "none" ? ` <span class="hint">(${r.kpi_type})</span>` : ""}</td>
+      <td><span class="pill ${r.flag}">${r.flag}</span> <span class="hint">${esc(r.flag === "red" ? r.compliant_alternative : r.first_step)}</span></td>
+      <td class="num">${money(r.value_low, r.value_high)}${r.blocked ? `<div class="hint">blocked</div>` : ""}</td></tr>`).join("") : `<tr><td colspan="6" class="hint">No bigger bets yet.</td></tr>`}
+  </table></div><p class="hint">Each runs the whole workflow and a person approves the result. Most need one ${esc(company.ai_owner.name)} decision.</p></div>`;
+
+  h += `<div class="card"><h2>Ship Monday</h2><div class="scroll"><table>
+    <tr><th>#</th><th>Quick win</th><th class="hide-sm">Who</th><th>KPI</th><th class="num">Value / year</th></tr>
+    ${R.shipMonday.slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.title)}${sample(r)}</td><td class="hide-sm">${esc(r.role)}</td>
+      <td>${esc(r.kpi_name)}${r.kpi_type !== "none" ? ` <span class="hint">(${r.kpi_type})</span>` : ""}</td><td class="num">${money(r.value_low, r.value_high)}</td></tr>`).join("")}
+  </table></div><p class="hint">Green quick wins: approved tool, data cleared, nothing to wait for.</p></div>`;
+
+  h += `<div class="card"><h2>What's blocking value</h2><div class="scroll"><table>
+    <tr><th>Guideline</th><th class="num">Bigger bets</th><th class="num">Red</th><th class="num">Yellow</th><th class="num">Value behind it / year</th></tr>
+    ${R.blocking.map((b) => `<tr><td>${b.guideline ? `${b.guideline}. ` : ""}${esc(b.name)}</td><td class="num">${b.bets}</td><td class="num">${b.red}</td><td class="num">${b.yellow}</td><td class="num">${money(b.value_low, b.value_high)}</td></tr>`).join("")}
+  </table></div><p class="hint">A use case can sit behind more than one guideline, so rows overlap. The top row is the decision that unlocks the most.</p></div>`;
 
   h += `<div class="card"><h2>What it's worth</h2><div class="scroll"><table>
     <tr><th>Department</th><th class="num">Ideas</th><th class="num">Hours / week</th><th class="num">Value / year</th><th class="num">Blocked / year</th></tr>
     ${Object.entries(R.byDept).sort((a, b) => b[1].value_high - a[1].value_high).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${x.count}</td><td class="num">${hrs(x.hours_low, x.hours_high)}</td><td class="num">${money(x.value_low, x.value_high)}</td><td class="num">${x.blocked_high ? money(x.blocked_low, x.blocked_high) : "–"}</td></tr>`).join("")}
     <tr><th>Total</th><th class="num">${T.use_cases}</th><th class="num">${hrs(T.hours_low, T.hours_high)}</th><th class="num">${money(T.value_low, T.value_high)}</th><th class="num">${money(T.blocked_low, T.blocked_high)}</th></tr>
-  </table></div><p class="hint">Each row is the sum of its use cases. Value = hours × ${va.weeks_per_year} weeks × (salary midpoint × ${va.loaded_cost_multiplier} ÷ ${va.hours_per_year.toLocaleString()}). Salary ranges, weeks and the multiplier are Assumed.</p></div>`;
+  </table></div><p class="hint">Each row is the sum of its use cases. Value = hours × ${va.weeks_per_year} weeks × (salary midpoint × ${va.loaded_cost_multiplier} ÷ ${va.hours_per_year.toLocaleString()}). Time is a share of a ${va.hours_per_week}-hour week. Salary ranges, weeks, the multiplier and the 40 hours are Assumed.</p></div>`;
 
   h += `<div class="card"><h2>What the time could move</h2><div class="scroll"><table>
     <tr><th>Value lever</th><th class="num">Ideas</th><th class="num">Direct</th><th class="num">Indirect</th><th class="num">Hours / week</th></tr>
     ${Object.values(R.byLever).sort((a, b) => b.hours_high - a.hours_high).map((l) => `<tr><td>${esc(l.name)}</td><td class="num">${l.count}</td><td class="num">${l.direct}</td><td class="num">${l.indirect}</td><td class="num">${hrs(l.hours_low, l.hours_high)}</td></tr>`).join("")}
   </table></div><p class="hint">Capacity that could go to growth and savings rather than cuts. Direct KPIs could be sized once the company shares its baseline; indirect ones stay as tags.</p></div>`;
 
-  h += `<div class="card"><h2>What's blocking value</h2><div class="scroll"><table>
-    <tr><th>Guideline</th><th class="num">Red</th><th class="num">Yellow</th><th class="num">Value behind it / year</th></tr>
-    ${R.blocking.map((b) => `<tr><td>${b.guideline ? `${b.guideline}. ` : ""}${esc(b.name)}</td><td class="num">${b.red}</td><td class="num">${b.yellow}</td><td class="num">${money(b.value_low, b.value_high)}</td></tr>`).join("")}
-  </table></div><p class="hint">A use case can sit behind more than one guideline, so rows overlap. The top row is the decision that unlocks the most.</p></div>`;
-
-  h += `<div class="card"><h2>${esc(company.ai_owner.name)} queue</h2>${R.queue.length ? `<table><tr><th>Idea</th><th>Who</th><th>Level</th><th>Flag</th></tr>
-    ${R.queue.map((q) => `<tr><td>${esc(q.title)}</td><td>${esc(q.role)}</td><td>${q.adoption_level}</td><td><span class="pill ${q.flag}">${q.flag}</span></td></tr>`).join("")}</table>` : `<p class="hint">No ideas sent yet.</p>`}</div>`;
+  h += `<div class="card"><h2>${esc(company.ai_owner.name)} queue</h2>${R.queue.length ? `<div class="scroll"><table><tr><th>Idea</th><th>Who</th><th>Level</th><th>Flag</th></tr>
+    ${R.queue.map((q) => `<tr><td>${esc(q.title)}</td><td>${esc(q.role)}</td><td>${q.adoption_level}</td><td><span class="pill ${q.flag}">${q.flag}</span></td></tr>`).join("")}</table></div>` : `<p class="hint">No ideas sent yet.</p>`}</div>`;
 
   h += `<div class="card"><h2>Where time goes</h2><table><tr><th>Department</th><th class="num">Surveyed hours / week</th></tr>
-    ${Object.entries(R.deptHours).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${fmtHours(x)}</td></tr>`).join("")}</table>
-    <h3 style="margin-top:14px">Tasks people most want to hand off</h3><ul>${R.handOff.map((t) => `<li>${esc(t.task)} <span class="hint">(${esc(t.role)}, ${t.hours} h/week)</span></li>`).join("")}</ul></div>`;
+    ${Object.entries(R.deptHours).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${fmtHours(Math.round(x * 2) / 2)}</td></tr>`).join("")}</table>
+    <h3 style="margin-top:16px">Tasks people most want help with</h3><ul>${R.handOff.map((t) => `<li>${esc(t.task)} <span class="hint">(${esc(t.role)}, ${t.pct ?? Math.round(t.hours / 0.4)}% of the week)</span></li>`).join("") || `<li class="hint">None starred yet.</li>`}</ul></div>`;
 
   h += `<div class="card"><h2>Who answered</h2><table><tr><th>Department</th><th>Role</th><th class="num">Responses</th></tr>
     ${Object.entries(R.answered).flatMap(([d, roles]) => Object.entries(roles).map(([r, n]) => `<tr><td>${esc(d)}</td><td>${esc(r)}</td><td class="num">${n}</td></tr>`)).join("")}</table></div>`;
