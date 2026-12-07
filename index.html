@@ -19,14 +19,16 @@
   :root, [data-theme=light] {
     --ink: #0b0b0c; --muted: #5d6068; --line: #e3e3e6; --bg: #f4f4f2; --card: #ffffff; --soft: #f0f0ee;
     --accent: #0b0b0c; --accent-ink: #ffffff; --link: #0b0b0c;
-    --green: #157347; --green-bg: #e3f3ea; --yellow: #8a6200; --yellow-bg: #fbf0d2; --red: #b42318; --red-bg: #fde7e5;
+    --green: #157347; --green-bg: #e3f3ea; --yellow: #b45309; --yellow-bg: #fdecd8; --red: #b42318; --red-bg: #fde7e5;
     --bar: #0b0b0c;
+    --brand: #ffd400; --brand-ink: #0b0b0c;
   }
   [data-theme=dark] {
     --ink: #f5f5f3; --muted: #9a9ca3; --line: #26272b; --bg: #000000; --card: #0e0e10; --soft: #17171a;
     --accent: #f5f5f3; --accent-ink: #000000; --link: #f5f5f3;
-    --green: #4ade80; --green-bg: #0f2a1a; --yellow: #facc15; --yellow-bg: #2a230b; --red: #f87171; --red-bg: #2c1212;
-    --bar: #f5f5f3;
+    --green: #4ade80; --green-bg: #0f2a1a; --yellow: #fb923c; --yellow-bg: #2b1a0c; --red: #f87171; --red-bg: #2c1212;
+    --bar: #ffd400;
+    --brand: #ffd400; --brand-ink: #000000;
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
@@ -40,7 +42,8 @@
   .company { font-size: 13px; color: var(--muted); }
   nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
   nav button, .themebtn { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; }
-  nav button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  nav button.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .hl { background: var(--brand); color: var(--brand-ink); padding: 0 .1em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .themebtn { padding: 6px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
   .status { font-size: 13px; color: var(--muted); margin-top: 12px; }
   main { padding: 24px 0 40px; }
@@ -68,7 +71,7 @@
   .dt-group .cat { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .dt { display: block; padding: 3px 0; font-size: 15px; }
   .partner { font-size: 12px; color: var(--yellow); }
-  .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
   .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .btn.small { padding: 6px 12px; font-size: 13px; }
   .btn:disabled { opacity: .5; cursor: wait; }
@@ -91,6 +94,13 @@
   .math { font-size: 13px; color: var(--muted); }
   .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .stat.lead { border-color: var(--brand); box-shadow: inset 4px 0 0 var(--brand); }
+  .saves { display: inline-block; font-size: 13px; font-weight: 700; background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 2px 10px; margin-left: 4px; }
+  .saves.zero { background: var(--soft); color: var(--muted); }
+  .lede { font-size: 18px; font-weight: 600; margin: 6px 0 14px; }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); align-items: center; }
+  .key b { color: var(--ink); font-weight: 600; }
   .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
   .stat .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -101,7 +111,7 @@
   .progress { margin-top: 16px; display: none; }
   .progress.on { display: block; }
   .track { height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
-  .fill { height: 100%; width: 0; background: var(--bar); border-radius: 999px; transition: width .6s ease; }
+  .fill { height: 100%; width: 0; background: var(--brand); border-radius: 999px; transition: width .6s ease; }
   .stage { font-size: 14px; margin-top: 8px; font-weight: 600; }
   .stage span { color: var(--muted); font-weight: 400; }
   footer { font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
@@ -119,7 +129,7 @@
 <header>
   <div class="wrap">
     <div class="topline"><span>Employee AI Accelerator</span><button class="themebtn" id="themeBtn" type="button">Dark mode</button></div>
-    <h1>Find the AI work worth doing.</h1>
+    <h1>Find the AI work <span class="hl">worth doing.</span></h1>
     <p class="tagline">The highest-value AI work across a company in a week: what ships Monday, and which agents to build next.</p>
     <div class="company" id="companyLine">Demo company: loading…</div>
     <nav>
@@ -156,8 +166,6 @@
         <div class="qt">3. Your tasks</div>
         <div class="hint">Pick up to five and say roughly what share of your work week each takes. Optional: star the one you'd most like help with.</div>
         <div id="tasks"></div>
-        <div class="hint" style="margin-top:12px">Something missing? Add your own (counts toward the five):</div>
-        <div class="custom"><input type="text" id="custom1" maxlength="200" placeholder="Describe a task, no confidential details"><span class="pctbox"><input type="number" id="custom1p" min="1" max="100" placeholder="%">%</span></div>
         <div class="pcttotal" id="pctTotal"></div>
       </div>
       <div class="q">
@@ -233,6 +241,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const hrs = (a, b) => (a === b ? `${fmtHours(a)} h` : `${fmtHours(a)}–${fmtHours(b)} h`);
 const money = (a, b) => (a === b ? fmtMoney(a) : `${fmtMoney(a)}–${fmtMoney(b)}`);
 const flagName = { green: "Green · ship now", yellow: "Yellow · one fix first", red: "Red · needs a decision" };
+const weekPct = (a, b) => (Math.round(a / 0.4) === Math.round(b / 0.4) ? `about ${Math.round(a / 0.4)}%` : `about ${Math.round(a / 0.4)}–${Math.round(b / 0.4)}%`);
 const kindName = { quick_win: "Quick win", bigger_bet: "Bigger bet" };
 
 let company, samples = [], live = false, current = null;
@@ -262,7 +271,7 @@ document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click
 // ---------- survey ----------
 function buildSurvey() {
   const sel = $("role");
-  sel.innerHTML = `<option value="">Pick your role</option>` + company.departments.map((d) =>
+  sel.innerHTML = `<option value="">Pick your role from the list</option>` + company.departments.map((d) =>
     `<optgroup label="${esc(d.name)}">${d.roles.map((r) => `<option value="${r.id}">${esc(r.title)}</option>`).join("")}</optgroup>`).join("");
   sel.addEventListener("change", renderTasks);
 
@@ -277,7 +286,6 @@ function buildSurvey() {
     renderPlan();
     show("plan");
   }));
-  $("custom1p").addEventListener("input", updatePctTotal);
   $("surveyForm").addEventListener("submit", submitSurvey);
 }
 
@@ -314,7 +322,6 @@ function renderTasks() {
 function updatePctTotal() {
   let total = 0;
   document.querySelectorAll("input[name=task]:checked").forEach((c) => { total += Number(document.querySelector(`[data-pct="${c.value}"]`).value) || 0; });
-  if ($("custom1").value.trim()) total += Number($("custom1p").value) || 0;
   const el = $("pctTotal");
   el.textContent = total ? `${total}% of your week (about ${fmtHours(Math.round(total * 0.4 * 2) / 2)} h of a 40-hour week)${total > 100 ? ": that's more than 100%" : ""}` : "";
   el.classList.toggle("over", total > 100);
@@ -327,8 +334,6 @@ function readSurvey() {
     const i = Number(c.value);
     tasks.push({ label: role.tasks[i], pct: Number(document.querySelector(`[data-pct="${i}"]`).value) || 0, custom: false, starred: String(i) === starred });
   });
-  const ct = $("custom1").value.trim();
-  if (ct) tasks.push({ label: ct, pct: Number($("custom1p").value) || 0, custom: true, starred: false });
   return {
     role_id: $("role").value,
     region: document.querySelector("input[name=region]:checked").value,
@@ -412,12 +417,18 @@ function fallbackToSample(survey, why) {
   show("plan");
 }
 
+// ---------- flag key ----------
+const flagKey = () => `<div class="card key"><span><span class="pill green">Green</span> <b>Ship now.</b> Approved tool, data cleared.</span>
+  <span><span class="pill yellow">Yellow</span> <b>One fix first,</b> like a Legal check or AI Office approval.</span>
+  <span><span class="pill red">Red</span> <b>Needs a decision:</b> Restricted data or AI decisions about people. Comes with an allowed-today version.</span>
+  <span><span class="pill bet">Bigger bet</span> <b>An agent runs the whole workflow</b> and a person approves.</span></div>`;
+
 // ---------- personal plan ----------
 function ucCard(u, i) {
   const confirmed = (current.ai_office_confirmed || []).includes(i);
   return `<div class="card uc ${u.flag}">
     ${u.kind === "bigger_bet" ? `<span class="pill bet">Bigger bet</span> ` : ""}<span class="pill ${u.flag}">${flagName[u.flag]}</span>
-    <h3 style="margin-top:10px">${esc(u.title)}</h3>
+    <h3 style="margin-top:10px">${esc(u.title)} ${u.blocked ? `<span class="saves zero">Saves 0 h until approved</span>` : `<span class="saves">Saves ${hrs(u.hours_low, u.hours_high)}/week</span>`}</h3>
     <div class="meta"><span class="tag">${esc(u.kpi_name)}${u.kpi_type !== "none" ? ` · ${u.kpi_type}` : ""}</span><span class="tag">Level ${u.adoption_level}: ${esc(ADOPTION_LEVELS[u.adoption_level] || "")}</span></div>
     <p>${esc(u.what_to_do)}</p>
     <dl>
@@ -452,14 +463,17 @@ function renderPlan() {
   if (current.fallbackNote) html += `<div class="notice">${esc(current.fallbackNote)}</div>`;
   html += `<div class="card"><h2>${isSample ? esc(current.name) : "Your AI plan"}</h2>
     <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)}${isSample ? " · sample employee" : ""}</p>
+    <p class="lede">${isSample ? "This person" : "You"} could save ${hrs(t.quick_low, t.quick_high)} a week starting Monday${bets.length ? `, plus ${hrs(t.bet_low, t.bet_high)} more once the ${esc(company.ai_owner.name)} approves the bigger bets` : ""}.</p>
     <p>${esc(current.raw.note_for_employee)}</p>
     <div class="summary">
-      <div class="stat"><div class="n">${hrs(t.quick_low, t.quick_high)}</div><div class="l">a week from quick wins you can start Monday</div></div>
-      ${bets.length ? `<div class="stat"><div class="n">${hrs(t.bet_low, t.bet_high)}</div><div class="l">more a week from bigger bets, once the ${esc(company.ai_owner.name)} approves</div></div>` : ""}
-      ${t.blocked_high ? `<div class="stat"><div class="n">${hrs(t.blocked_low, t.blocked_high)}</div><div class="l">a week waiting on a decision</div></div>` : ""}
+      <div class="stat lead"><div class="k">Time saved · quick wins</div><div class="n">${hrs(t.quick_low, t.quick_high)}</div><div class="l">per week, starting Monday · ${weekPct(t.quick_low, t.quick_high)} of a 40-hour week</div></div>
+      ${bets.length ? `<div class="stat"><div class="k">Time saved · bigger bets</div><div class="n">${hrs(t.bet_low, t.bet_high)}</div><div class="l">more per week, once the ${esc(company.ai_owner.name)} approves · ${weekPct(t.bet_low, t.bet_high)} of the week</div></div>` : ""}
+      ${t.blocked_high ? `<div class="stat"><div class="k">Waiting on a decision</div><div class="n">${hrs(t.blocked_low, t.blocked_high)}</div><div class="l">per week, behind red flags</div></div>` : ""}
+      <div class="stat"><div class="k">Time surveyed</div><div class="n">${fmtHours(Math.round(t.surveyed_hours * 2) / 2)} h</div><div class="l">per week across the tasks you picked</div></div>
     </div>
     ${t.check_this ? `<p class="notice" style="margin-top:12px">Check this: the quick wins alone come to more than a quarter of the time you surveyed. AI may be overestimating, or may not understand the work. High numbers get reviewed, not blocked.</p>` : ""}
   </div>`;
+  html += flagKey();
   if (quick.length) html += `<div class="section-title">Ship Monday</div>` + quick.map(([u, i]) => ucCard(u, i)).join("");
   if (bets.length) html += `<div class="section-title">Bigger bets: let an agent run it</div>` + bets.map(([u, i]) => ucCard(u, i)).join("");
   html += `<p class="hint">Adoption levels adapted from Tenex's public AI strategy playbook. ${current.model ? `Generated by ${esc(current.model)}.` : ""}</p>`;
@@ -490,13 +504,14 @@ function renderLeaders() {
   const sample = (r) => (r.source === "sample" ? ` <span class="tag">sample</span>` : "");
 
   let h = `<div class="summary" style="margin-bottom:14px">
-    <div class="stat"><div class="n">${money(sumV(R.bets, "value_low"), sumV(R.bets, "value_high"))}</div><div class="l">a year from ${R.bets.length} bigger bet${R.bets.length === 1 ? "" : "s"}, once the ${esc(company.ai_owner.name)} approves</div></div>
-    <div class="stat"><div class="n">${money(sumV(R.shipMonday, "value_low"), sumV(R.shipMonday, "value_high"))}</div><div class="l">a year from ${R.shipMonday.length} quick win${R.shipMonday.length === 1 ? "" : "s"} that ship Monday</div></div>
-    <div class="stat"><div class="n">${money(T.value_low, T.value_high)}</div><div class="l">a year in all, from ${T.responses} people${T.blocked_high ? ` (plus ${money(T.blocked_low, T.blocked_high)} behind red flags)` : ""}</div></div>
-  </div>`;
+    <div class="stat lead"><div class="k">Value · bigger bets</div><div class="n">${money(sumV(R.bets, "value_low"), sumV(R.bets, "value_high"))}</div><div class="l">per year in freed capacity, from ${R.bets.length} bigger bet${R.bets.length === 1 ? "" : "s"}, once the ${esc(company.ai_owner.name)} approves</div></div>
+    <div class="stat"><div class="k">Value · ship Monday</div><div class="n">${money(sumV(R.shipMonday, "value_low"), sumV(R.shipMonday, "value_high"))}</div><div class="l">per year, from ${R.shipMonday.length} quick win${R.shipMonday.length === 1 ? "" : "s"} that ship Monday</div></div>
+    <div class="stat"><div class="k">Value · all ideas</div><div class="n">${money(T.value_low, T.value_high)}</div><div class="l">per year, from ${T.responses} people surveyed${T.blocked_high ? ` (plus ${money(T.blocked_low, T.blocked_high)} behind red flags)` : ""}</div></div>
+    <div class="stat"><div class="k">Time saved · all ideas</div><div class="n">${hrs(T.hours_low, T.hours_high)}</div><div class="l">per week across everyone surveyed, not counting red flags</div></div>
+  </div>` + flagKey();
 
   h += `<div class="card"><h2>Bigger bets: the agent roadmap</h2><div class="scroll"><table>
-    <tr><th>#</th><th>Agent or workflow</th><th class="hide-sm">Who</th><th>KPI</th><th>Decision that unlocks it</th><th class="num">Value / year</th></tr>
+    <tr><th>#</th><th>Agent or workflow</th><th class="hide-sm">Who</th><th>KPI</th><th>Decision that unlocks it</th><th class="num">Est. value per year</th></tr>
     ${R.bets.length ? R.bets.slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.title)}${sample(r)}</td><td class="hide-sm">${esc(r.role)}</td>
       <td>${esc(r.kpi_name)}${r.kpi_type !== "none" ? ` <span class="hint">(${r.kpi_type})</span>` : ""}</td>
       <td><span class="pill ${r.flag}">${r.flag}</span> <span class="hint">${esc(r.flag === "red" ? r.compliant_alternative : r.first_step)}</span></td>
@@ -504,31 +519,31 @@ function renderLeaders() {
   </table></div><p class="hint">Each runs the whole workflow and a person approves the result. Most need one ${esc(company.ai_owner.name)} decision.</p></div>`;
 
   h += `<div class="card"><h2>Ship Monday</h2><div class="scroll"><table>
-    <tr><th>#</th><th>Quick win</th><th class="hide-sm">Who</th><th>KPI</th><th class="num">Value / year</th></tr>
+    <tr><th>#</th><th>Quick win</th><th class="hide-sm">Who</th><th>KPI</th><th class="num">Est. value per year</th></tr>
     ${R.shipMonday.slice(0, 10).map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.title)}${sample(r)}</td><td class="hide-sm">${esc(r.role)}</td>
       <td>${esc(r.kpi_name)}${r.kpi_type !== "none" ? ` <span class="hint">(${r.kpi_type})</span>` : ""}</td><td class="num">${money(r.value_low, r.value_high)}</td></tr>`).join("")}
   </table></div><p class="hint">Green quick wins: approved tool, data cleared, nothing to wait for.</p></div>`;
 
   h += `<div class="card"><h2>What's blocking value</h2><div class="scroll"><table>
-    <tr><th>Guideline</th><th class="num">Bigger bets</th><th class="num">Red</th><th class="num">Yellow</th><th class="num">Value behind it / year</th></tr>
+    <tr><th>Guideline</th><th class="num">Bigger bets behind it</th><th class="num">Red ideas</th><th class="num">Yellow ideas</th><th class="num">Value waiting on it per year</th></tr>
     ${R.blocking.map((b) => `<tr><td>${b.guideline ? `${b.guideline}. ` : ""}${esc(b.name)}</td><td class="num">${b.bets}</td><td class="num">${b.red}</td><td class="num">${b.yellow}</td><td class="num">${money(b.value_low, b.value_high)}</td></tr>`).join("")}
   </table></div><p class="hint">A use case can sit behind more than one guideline, so rows overlap. The top row is the decision that unlocks the most.</p></div>`;
 
   h += `<div class="card"><h2>What it's worth</h2><div class="scroll"><table>
-    <tr><th>Department</th><th class="num">Ideas</th><th class="num">Hours / week</th><th class="num">Value / year</th><th class="num">Blocked / year</th></tr>
+    <tr><th>Department</th><th class="num">Ideas</th><th class="num">Hours saved per week</th><th class="num">Est. value per year</th><th class="num">Behind red flags per year</th></tr>
     ${Object.entries(R.byDept).sort((a, b) => b[1].value_high - a[1].value_high).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${x.count}</td><td class="num">${hrs(x.hours_low, x.hours_high)}</td><td class="num">${money(x.value_low, x.value_high)}</td><td class="num">${x.blocked_high ? money(x.blocked_low, x.blocked_high) : "–"}</td></tr>`).join("")}
     <tr><th>Total</th><th class="num">${T.use_cases}</th><th class="num">${hrs(T.hours_low, T.hours_high)}</th><th class="num">${money(T.value_low, T.value_high)}</th><th class="num">${money(T.blocked_low, T.blocked_high)}</th></tr>
   </table></div><p class="hint">Each row is the sum of its use cases. Value = hours × ${va.weeks_per_year} weeks × (salary midpoint × ${va.loaded_cost_multiplier} ÷ ${va.hours_per_year.toLocaleString()}). Time is a share of a ${va.hours_per_week}-hour week. Salary ranges, weeks, the multiplier and the 40 hours are Assumed.</p></div>`;
 
   h += `<div class="card"><h2>What the time could move</h2><div class="scroll"><table>
-    <tr><th>Value lever</th><th class="num">Ideas</th><th class="num">Direct</th><th class="num">Indirect</th><th class="num">Hours / week</th></tr>
+    <tr><th>Value lever</th><th class="num">Ideas</th><th class="num">Move it directly</th><th class="num">Move it indirectly</th><th class="num">Hours saved per week</th></tr>
     ${Object.values(R.byLever).sort((a, b) => b.hours_high - a.hours_high).map((l) => `<tr><td>${esc(l.name)}</td><td class="num">${l.count}</td><td class="num">${l.direct}</td><td class="num">${l.indirect}</td><td class="num">${hrs(l.hours_low, l.hours_high)}</td></tr>`).join("")}
   </table></div><p class="hint">Capacity that could go to growth and savings rather than cuts. Direct KPIs could be sized once the company shares its baseline; indirect ones stay as tags.</p></div>`;
 
   h += `<div class="card"><h2>${esc(company.ai_owner.name)} queue</h2>${R.queue.length ? `<div class="scroll"><table><tr><th>Idea</th><th>Who</th><th>Level</th><th>Flag</th></tr>
     ${R.queue.map((q) => `<tr><td>${esc(q.title)}</td><td>${esc(q.role)}</td><td>${q.adoption_level}</td><td><span class="pill ${q.flag}">${q.flag}</span></td></tr>`).join("")}</table></div>` : `<p class="hint">No ideas sent yet.</p>`}</div>`;
 
-  h += `<div class="card"><h2>Where time goes</h2><table><tr><th>Department</th><th class="num">Surveyed hours / week</th></tr>
+  h += `<div class="card"><h2>Where time goes</h2><table><tr><th>Department</th><th class="num">Hours surveyed per week</th></tr>
     ${Object.entries(R.deptHours).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${fmtHours(Math.round(x * 2) / 2)}</td></tr>`).join("")}</table>
     <h3 style="margin-top:16px">Tasks people most want help with</h3><ul>${R.handOff.map((t) => `<li>${esc(t.task)} <span class="hint">(${esc(t.role)}, ${t.pct ?? Math.round(t.hours / 0.4)}% of the week)</span></li>`).join("") || `<li class="hint">None starred yet.</li>`}</ul></div>`;
 

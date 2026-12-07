@@ -31,7 +31,7 @@ assert.equal(checkUseCase({ ...base, flag: "red", compliant_alternative: "x" }, 
 // % of week converts at 40 h. Over 100% is rejected.
 assert.ok(validateSurvey({ role_id: "edi_analyst", region: "US", tasks: [{ label: "a", pct: 60 }, { label: "b", pct: 50 }], data_types: [] }, company).length > 0);
 // Math matches the How It Works example: 25% of 40 h = 10 h, high fit -> 3 to 5 h; $65K-$75K -> about $6K-$10K.
-const cb = samples.find((s) => s.id === "sample-chargebacks");
+const cb = { survey: { role_id: "chargeback_analyst", region: "US", tasks: [{ label: "Dispute invalid claims", pct: 25 }], data_types: [] }, raw: { use_cases: [{ ...base, task_index: 0, fit: "high" }] } };
 const p = processResponse(cb.survey, cb.raw, company);
 assert.equal(p.use_cases[0].hours_low, 3);
 assert.equal(p.use_cases[0].hours_high, 5);
