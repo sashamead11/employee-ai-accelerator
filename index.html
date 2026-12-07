@@ -21,14 +21,14 @@
     --accent: #0b0b0c; --accent-ink: #ffffff; --link: #0b0b0c;
     --green: #157347; --green-bg: #e3f3ea; --yellow: #b45309; --yellow-bg: #fdecd8; --red: #b42318; --red-bg: #fde7e5;
     --bar: #0b0b0c;
-    --brand: #ffd400; --brand-ink: #0b0b0c;
+    --pop: #0b0b0c; /* accent text: plain ink in light mode */
   }
   [data-theme=dark] {
     --ink: #f5f5f3; --muted: #9a9ca3; --line: #26272b; --bg: #000000; --card: #0e0e10; --soft: #17171a;
     --accent: #f5f5f3; --accent-ink: #000000; --link: #f5f5f3;
     --green: #4ade80; --green-bg: #0f2a1a; --yellow: #fb923c; --yellow-bg: #2b1a0c; --red: #f87171; --red-bg: #2c1212;
-    --bar: #ffd400;
-    --brand: #ffd400; --brand-ink: #000000;
+    --bar: #f5f5f3;
+    --pop: #ffd400; /* accent text: yellow only in dark mode */
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
@@ -42,8 +42,8 @@
   .company { font-size: 13px; color: var(--muted); }
   nav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
   nav button, .themebtn { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 500; }
-  nav button.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-  .hl { background: var(--brand); color: var(--brand-ink); padding: 0 .1em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  nav button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .hl { color: var(--pop); }
   .themebtn { padding: 6px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
   .status { font-size: 13px; color: var(--muted); margin-top: 12px; }
   main { padding: 24px 0 40px; }
@@ -71,7 +71,7 @@
   .dt-group .cat { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .dt { display: block; padding: 3px 0; font-size: 15px; }
   .partner { font-size: 12px; color: var(--yellow); }
-  .btn { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; }
   .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .btn.small { padding: 6px 12px; font-size: 13px; }
   .btn:disabled { opacity: .5; cursor: wait; }
@@ -95,8 +95,8 @@
   .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
   .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
   .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-  .stat.lead { border-color: var(--brand); box-shadow: inset 4px 0 0 var(--brand); }
-  .saves { display: inline-block; font-size: 13px; font-weight: 700; background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 2px 10px; margin-left: 4px; }
+  .stat.lead { border-color: var(--ink); }
+  .saves { display: inline-block; font-size: 13px; font-weight: 700; color: var(--pop); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin-left: 4px; }
   .saves.zero { background: var(--soft); color: var(--muted); }
   .lede { font-size: 18px; font-weight: 600; margin: 6px 0 14px; }
   .key { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); align-items: center; }
@@ -111,7 +111,7 @@
   .progress { margin-top: 16px; display: none; }
   .progress.on { display: block; }
   .track { height: 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); overflow: hidden; }
-  .fill { height: 100%; width: 0; background: var(--brand); border-radius: 999px; transition: width .6s ease; }
+  .fill { height: 100%; width: 0; background: var(--bar); border-radius: 999px; transition: width .6s ease; }
   .stage { font-size: 14px; margin-top: 8px; font-weight: 600; }
   .stage span { color: var(--muted); font-weight: 400; }
   footer { font-size: 13px; color: var(--muted); padding: 10px 0 40px; }
