@@ -2,7 +2,7 @@
 
 These guidelines exist so you can ship AI work fast. Use a tool your company has approved for the data you're handling, have a person check what it produces, and most ideas are good to go today. When a guideline blocks a valuable idea, it points you to a quick decision, not a dead end.
 
-*A plain-language starting point any company can adopt. It's not a formal policy or legal advice. Each company adds its specifics in a short company profile: approved tools, data examples, partner data, brands, regulated claims and who approves requests. The Employee AI Accelerator reads both.*
+*A plain-language starting point any company can adopt. It's not a formal policy or legal advice. Each company adds its specifics in a short company profile: approved tools, data examples, partner data, brands, regulated claims and who approves requests. The Employee AI Accelerator reads both. If your company has its own AI policy, it applies too, and wherever the two differ, the stricter rule wins.*
 
 Version 0.1 · Reviewed every quarter.
 
