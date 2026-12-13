@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/generate.js": { "maxDuration": 60, "includeFiles": "{config/**,lib/**}" }
+    "api/generate.js": { "maxDuration": 60, "includeFiles": "{config/**,lib/**}" },
+    "api/company.js": { "maxDuration": 30, "includeFiles": "{config/**,lib/**}" }
   }
 }

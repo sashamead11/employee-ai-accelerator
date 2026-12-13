@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { checkUseCase, processResponse, rollup, validateSurvey } from "../lib/logic.js";
+import { assembleProfile, ROLE_ID } from "../lib/assemble.js";
 
 const company = JSON.parse(readFileSync(new URL("../config/companies/housewares-650m.json", import.meta.url)));
 const { samples } = JSON.parse(readFileSync(new URL("../demo/samples.json", import.meta.url)));
@@ -43,6 +44,29 @@ for (const s of samples) assert.deepEqual(validateSurvey(s.survey, company), [],
 const R = rollup(samples, company);
 const rowSum = R.rows.filter((r) => !r.blocked).reduce((x, r) => x + r.value_high, 0);
 assert.equal(R.totals.value_high, rowSum);
+
+// A real public company: the generic profile plus what the two background calls return.
+const generic = JSON.parse(readFileSync(new URL("../config/companies/generic.json", import.meta.url)));
+const genSurvey = { recognized_public_company: true, company_name: "Acme", role_ok: true, role_message: "", department: "Finance", title: "AP Specialist", salary_low: 60000, salary_high: 80000,
+  tasks: ["Match invoices", "Pay vendors", "Answer supplier emails"], data_types: [{ label: "Supplier invoices", category: "Confidential", partner: "suppliers" }, { label: "Vendor bank details", category: "Restricted", partner: "" }] };
+const genProfile = { summary: "s", facts: ["f"], levers: [1, 2, 3, 4, 5, 6].map((i) => ({ name: `Lever ${i}`, kpi: "k" })), brands_note: "", regulated_claims_note: "", regulations_note: "" };
+const acme = assembleProfile(generic, { name: "Acme", ticker: "acme" }, genSurvey, genProfile);
+assert.equal(acme.name, "Acme (ACME)");
+assert.equal(acme.departments[0].roles[0].id, ROLE_ID);
+assert.equal(acme.value_levers.levers[2].name, "Lever 3");
+// Generated data types keep the rules: partner data is yellow, Restricted is red.
+assert.equal(checkUseCase({ ...base, kpi_lever_id: "L1", data_type_ids: ["co_data_1"] }, acme).flag, "yellow");
+assert.equal(checkUseCase({ ...base, kpi_lever_id: "L1", data_type_ids: ["co_data_2"] }, acme).flag, "red");
+const acmeSurvey = { role_id: ROLE_ID, region: "US", tasks: [{ label: "Match invoices", pct: 30 }], data_types: ["co_data_1"] };
+assert.deepEqual(validateSurvey(acmeSurvey, acme), []);
+// Without the profile call, levers fall back to the generic ones; without the role call, general department tasks.
+assert.equal(assembleProfile(generic, { name: "Acme" }, genSurvey, null).value_levers.levers[0].name, generic.value_levers.levers[0].name);
+assert.equal(assembleProfile(generic, { name: "Acme" }, null, genProfile, { department: "Sales" }).departments[0].roles[0].title, "Sales role");
+// The leadership rollup uses each response's own profile.
+const acmeResp = { survey: acmeSurvey, raw: { use_cases: [{ ...base, kpi_lever_id: "L2", data_type_ids: ["co_data_1"] }], goal_theme: "Faster invoice matching" }, profile: acme };
+const RA = rollup([acmeResp, acmeResp], acme);
+assert.equal(RA.goals[0].count, 2);
+assert.equal(Object.keys(RA.byLever)[0], "Lever 2");
 
 for (const s of samples) {
   const q = processResponse(s.survey, s.raw, company);

@@ -54,7 +54,7 @@
   h3 { font-size: 18px; letter-spacing: -0.01em; margin: 0 0 8px; }
   .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin: 26px 0 10px; }
   label { cursor: pointer; }
-  select, input[type=text], input[type=number] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  select, textarea, input[type=text], input[type=number] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
   select { max-width: 100%; }
   .q { margin-bottom: 22px; }
   .q > .qt { font-weight: 700; font-size: 17px; margin-bottom: 6px; }
@@ -145,36 +145,85 @@
 <main class="wrap">
   <!-- SURVEY -->
   <section class="view active" id="view-survey">
-    <div class="card">
-      <h2>Five questions, under five minutes</h2>
-      <p class="hint">Use your real tasks, but don't type in confidential details. Answers are saved without your name.</p>
-      <div class="samples" id="sampleButtons"><span class="hint">Or see a sample employee:</span></div>
+    <div class="card" id="introCard">
+      <h2>Six questions, about five minutes</h2>
+      <p class="hint">Type your company and role, or try the demo company. Use your real tasks, but don't type in confidential details. Answers are saved without your name.</p>
+      <div class="samples" id="sampleButtons"><span class="hint">Or see a sample employee at the demo company:</span></div>
     </div>
-    <form class="card" id="surveyForm" autocomplete="off">
+
+    <!-- STEP 1: company and role -->
+    <form class="card" id="step1" autocomplete="off">
       <div class="q">
-        <div class="qt">1. Your department and role</div>
-        <select id="role" required></select>
-        <div class="hint" id="roleLabel"></div>
+        <div class="qt">1. Your company and role</div>
+        <div id="realFields">
+          <label class="hint" for="companyInput">Public company name or ticker</label>
+          <input type="text" id="companyInput" list="tickerList" maxlength="120" placeholder="Company name or ticker" style="width:100%">
+          <datalist id="tickerList"></datalist>
+          <label class="hint" for="roleInput" style="display:block;margin-top:10px">Your role</label>
+          <input type="text" id="roleInput" list="roleList" maxlength="100" placeholder="For example: Accounts payable specialist" style="width:100%">
+          <datalist id="roleList"></datalist>
+          <div class="hint" style="margin-top:8px">Public companies only for now. Claude builds the company profile from what it already knows, with no web search, so it's labeled Assumed.</div>
+          <p style="margin:12px 0 0"><button type="button" class="btn small secondary" id="useDemo">Use the demo company instead</button></p>
+        </div>
+        <div id="demoFields" hidden>
+          <div class="hint">Demo company: a $650M housewares company, built from public information and anonymized.</div>
+          <select id="role" style="margin-top:8px"></select>
+          <div class="hint" id="roleLabel"></div>
+          <p style="margin:12px 0 0"><button type="button" class="btn small secondary" id="useReal">Use my own company instead</button></p>
+        </div>
       </div>
+      <button class="btn" type="submit">Next</button>
+      <div class="error" id="step1Error"></div>
+    </form>
+
+    <!-- STEP 2: goal and optional policy -->
+    <form class="card" id="step2" autocomplete="off" hidden>
       <div class="q">
-        <div class="qt">2. Region</div>
+        <div class="qt">2. What would you most like AI to help you do in your job?</div>
+        <div class="hint">Optional. A sentence or two in your own words. It shapes your plan; it goes to Claude but isn't saved.</div>
+        <textarea id="goal" rows="4" maxlength="1000" style="width:100%;margin-top:8px" placeholder="For example: spend less time building the monthly report so I can spend more time on analysis."></textarea>
+      </div>
+      <details class="q" id="policyBox">
+        <summary class="qt" style="cursor:pointer">Have your company's AI policy? Add it (optional)</summary>
+        <p class="hint">Your plan follows the stricter of your policy and the Employee AI Guidelines. It's used for this plan only and isn't saved. Don't upload anything confidential: this is a public demo.</p>
+        <input type="file" id="policyFile" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown">
+        <div class="hint" style="margin:8px 0 4px">Or paste the text:</div>
+        <textarea id="policyText" rows="4" maxlength="60000" style="width:100%"></textarea>
+        <div class="hint" id="policyStatus"></div>
+      </details>
+      <div class="hint" id="buildStatus"></div>
+      <div id="fallbackDept" hidden style="margin:8px 0">
+        <select id="deptSelect"></select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn secondary" type="button" id="back1">Back</button>
+        <button class="btn" type="submit" id="next2">Next: your tasks</button>
+      </div>
+      <div class="error" id="step2Error"></div>
+    </form>
+
+    <!-- STEP 3: the survey -->
+    <form class="card" id="surveyForm" autocomplete="off" hidden>
+      <div class="hint" id="surveyFor"></div>
+      <div class="q">
+        <div class="qt">3. Region</div>
         <label><input type="radio" name="region" value="US" checked> U.S.</label>&nbsp;&nbsp;
         <label><input type="radio" name="region" value="Europe"> Europe</label>&nbsp;&nbsp;
         <label><input type="radio" name="region" value="Asia Pacific"> Asia Pacific</label>
       </div>
       <div class="q">
-        <div class="qt">3. Your tasks</div>
+        <div class="qt">4. Your tasks</div>
         <div class="hint">Pick up to five and say roughly what share of your work week each takes. Optional: star the one you'd most like help with.</div>
         <div id="tasks"></div>
         <div class="pcttotal" id="pctTotal"></div>
       </div>
       <div class="q">
-        <div class="qt">4. Data you work with</div>
+        <div class="qt">5. Data you work with</div>
         <div class="hint">Tick what your tasks touch. Each maps to a data category in the guidelines.</div>
         <div id="dataTypes"></div>
       </div>
       <div class="q">
-        <div class="qt">5. AI today</div>
+        <div class="qt">6. AI today</div>
         <label class="dt"><input type="checkbox" name="aitool" value="Company AI assistant"> Company AI assistant</label>
         <label class="dt"><input type="checkbox" name="aitool" value="AI in software I already use"> AI features in software I already use</label>
         <label class="dt"><input type="checkbox" name="aitool" value="Public AI tools"> Public AI tools on a personal account</label>
@@ -182,7 +231,10 @@
           <select id="freq"><option value="never">Never</option><option value="tried">Tried it</option><option value="weekly">Weekly</option><option value="daily">Daily</option></select>
         </div>
       </div>
-      <button class="btn" id="submitBtn" type="submit">Get my use cases</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn secondary" type="button" id="back2">Back</button>
+        <button class="btn" id="submitBtn" type="submit">Get my use cases</button>
+      </div>
       <div class="progress" id="progress">
         <div class="track"><div class="fill" id="progressFill"></div></div>
         <div class="stage" id="progressStage"></div>
@@ -201,7 +253,8 @@
     <div class="card">
       <h2>Leadership view</h2>
       <p class="hint" id="leadersSource"></p>
-      <label class="hint"><input type="checkbox" id="includeSamples" checked> Include sample employees</label>
+      <label class="hint">Company: <select id="leadersCompany"></select></label>
+      <label class="hint" id="includeSamplesWrap" style="margin-left:10px"><input type="checkbox" id="includeSamples" checked> Include sample employees</label>
       &nbsp; <button class="btn small secondary" id="resetBtn" type="button">Clear responses from this browser</button>
     </div>
     <div id="leadersBody"></div>
@@ -212,28 +265,31 @@
     <div class="card">
       <h2>How it works</h2>
       <ol>
-        <li><strong>Survey.</strong> The employee picks a role, chooses tasks with the share of the week each takes, and says what kinds of data they work with.</li>
-        <li><strong>Use cases.</strong> Claude reads the Employee AI Guidelines, the company profile and the answers. It returns quick wins the person can start Monday, and bigger bets where an agent runs the whole workflow and a person approves.</li>
+        <li><strong>Company and role.</strong> The employee types a public company and their role, or picks the demo company. The company is checked against the list of U.S.-listed public companies.</li>
+        <li><strong>Goal, while the survey builds.</strong> While the employee writes what they want AI to help with (and, optionally, adds their company's AI policy), Claude builds two things in the background from what it already knows, with no web search: the tasks and data for that role at that company, and a short company profile with the value levers to aim at. Both are labeled Assumed.</li>
+        <li><strong>Survey.</strong> The employee chooses tasks with the share of the week each takes, and says what kinds of data they work with.</li>
+        <li><strong>Use cases.</strong> Claude reads the Employee AI Guidelines, the company profile, any company AI policy, the goal and the answers. Where the policy and the guidelines differ, the stricter one wins. It returns quick wins the person can start Monday, and bigger bets where an agent runs the whole workflow and a person approves.</li>
         <li><strong>Rule check.</strong> Code double-checks each suggestion against the profile's tool and data rules, and raises the flag if Claude was too lenient. It never lowers one.</li>
         <li><strong>Personal plan.</strong> The employee sees their use cases, the first step for any yellow flag, and an allowed-today version for any red one. Bigger bets go to the AI Office with one tap.</li>
-        <li><strong>Leadership view.</strong> Answers are saved without names. The page leads with the bigger bets ranked by estimated value and the decisions that unlock them, then what ships Monday.</li>
+        <li><strong>Leadership view.</strong> Answers are saved without names. The goal and the policy aren't saved; only a short theme for the goal is. The page leads with the bigger bets ranked by estimated value and the decisions that unlock them, then what ships Monday.</li>
       </ol>
       <h3>Flags</h3>
       <p><span class="pill green">Green</span> ship now · <span class="pill yellow">Yellow</span> one fix first, such as AI Office approval for a supervised agent · <span class="pill red">Red</span> needs a decision: Restricted data or AI decisions about people. A red flag always comes with an allowed-today version.</p>
       <h3>Time and value</h3>
       <p>Task time is asked as a share of the week and converted at a 40-hour week. Claude only judges how well AI fits a task. Code does the arithmetic: task hours × the share AI can take (automate 50–80%, high 30–50%, medium 15–30%, low 5–15%). Leadership sees dollars: hours × 46 weeks × (salary midpoint × 1.3 ÷ 2,080). Red use cases count zero until approved. All bands and rates are Assumed; the real measure is a 30-day check-in.</p>
       <p class="hint">Adoption levels adapted from Tenex's public <a href="https://www.tenex.co/playbooks/build-an-ai-strategy-that-works" target="_blank" rel="noopener">AI strategy playbook</a>.</p>
-      <p class="hint"><a href="config/guidelines.md" target="_blank">Read the Employee AI Guidelines</a> · <a href="config/companies/housewares-650m.json" target="_blank">Read the company profile</a></p>
+      <p class="hint"><a href="config/guidelines.md" target="_blank">Read the Employee AI Guidelines</a> · <a href="config/companies/housewares-650m.json" target="_blank">Read the demo company profile</a> · <a href="config/companies/generic.json" target="_blank">Read the generic profile used for real companies</a></p>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  Built by Sasha Mead with Claude. Estimates are ranges built on Assumed bands, shown with their math. Not a formal policy or legal advice. The demo company is built from public information and anonymized; it isn't affiliated with or endorsed by any company.
+  Built by Sasha Mead with Claude. Estimates are ranges built on Assumed bands, shown with their math. Not a formal policy or legal advice. The demo company is built from public information and anonymized. Profiles for real companies are built by Claude from its own knowledge and labeled Assumed. Not affiliated with or endorsed by any company.
 </footer>
 
 <script type="module">
 import { findRole, processResponse, rollup, validateSurvey, fmtMoney, fmtHours, ADOPTION_LEVELS, CATEGORY_ORDER } from "./lib/logic.js";
+import { assembleProfile, ROLE_ID } from "./lib/assemble.js";
 
 const STORE = "eaa_responses_v2";
 const $ = (id) => document.getElementById(id);
@@ -244,7 +300,11 @@ const flagName = { green: "Green · ship now", yellow: "Yellow · one fix first"
 const weekPct = (a, b) => (Math.round(a / 0.4) === Math.round(b / 0.4) ? `about ${Math.round(a / 0.4)}%` : `about ${Math.round(a / 0.4)}–${Math.round(b / 0.4)}%`);
 const kindName = { quick_win: "Quick win", bigger_bet: "Bigger bet" };
 
-let company, samples = [], live = false, current = null;
+// demo = the anonymized housewares company; generic = the base for real public companies.
+// company = the profile the survey is using right now.
+let demo, generic, company, samples = [], live = false, current = null;
+// Live state for a real public company: what the person typed and the two background calls.
+let co = null;
 
 const loadLocal = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
 const saveLocal = (arr) => localStorage.setItem(STORE, JSON.stringify(arr));
@@ -269,16 +329,67 @@ function show(view) {
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 
 // ---------- survey ----------
-function buildSurvey() {
-  const sel = $("role");
-  sel.innerHTML = `<option value="">Pick your role from the list</option>` + company.departments.map((d) =>
-    `<optgroup label="${esc(d.name)}">${d.roles.map((r) => `<option value="${r.id}">${esc(r.title)}</option>`).join("")}</optgroup>`).join("");
-  sel.addEventListener("change", renderTasks);
+const COMMON_ROLES = ["Accounts payable specialist", "Financial analyst", "Controller", "HR business partner", "Recruiter", "Payroll specialist", "Buyer", "Procurement manager", "IT support analyst", "Business systems analyst", "Data analyst", "Account executive", "Sales operations analyst", "Marketing manager", "Customer service representative", "Operations manager", "Supply chain planner", "Project manager", "Compliance analyst", "Paralegal"];
 
+function showStep(n) {
+  $("step1").hidden = n !== 1;
+  $("step2").hidden = n !== 2;
+  $("surveyForm").hidden = n !== 3;
+  $("introCard").hidden = n !== 1;
+  window.scrollTo(0, 0);
+}
+
+function setMode(mode) {
+  $("realFields").hidden = mode !== "real";
+  $("demoFields").hidden = mode !== "demo";
+  $("step1Error").textContent = "";
+  setCompanyLine(mode === "demo" ? demo : null);
+}
+const isDemoMode = () => !$("demoFields").hidden;
+
+function setCompanyLine(profile) {
+  $("companyLine").textContent = !profile || profile === demo
+    ? `Demo company: ${demo.name}, anonymized and built from public information. Not affiliated with it.`
+    : `Company: ${profile.name}. Profile built by Claude from what it knows, labeled Assumed. Not affiliated with the company.`;
+}
+
+// Draws questions 3 to 6 for the chosen company profile and role.
+function renderSurveyFor(profile, roleId) {
+  company = profile;
   const groups = {};
   for (const d of company.data_types.items) (groups[d.category] ||= []).push(d);
   $("dataTypes").innerHTML = CATEGORY_ORDER.filter((c) => groups[c]).map((c) => `<div class="dt-group"><div class="cat">${c}</div>${groups[c].map((d) =>
     `<label class="dt"><input type="checkbox" name="dtype" value="${d.id}"> ${esc(d.label)}${d.partner ? ` <span class="partner">partner data</span>` : ""}</label>`).join("")}</div>`).join("");
+  renderTasks(roleId);
+  const role = findRole(company, roleId);
+  $("surveyFor").textContent = role ? `${role.title} · ${role.department} · ${company === demo ? "demo company" : company.name}` : "";
+}
+
+function buildSurvey() {
+  const sel = $("role");
+  sel.innerHTML = `<option value="">Pick your role from the list</option>` + demo.departments.map((d) =>
+    `<optgroup label="${esc(d.name)}">${d.roles.map((r) => `<option value="${r.id}">${esc(r.title)}</option>`).join("")}</optgroup>`).join("");
+  sel.addEventListener("change", () => {
+    const role = findRole(demo, sel.value);
+    $("roleLabel").textContent = role ? `${role.department} · ${role.label}` : "";
+  });
+  $("roleList").innerHTML = COMMON_ROLES.map((r) => `<option value="${esc(r)}">`).join("");
+  $("deptSelect").innerHTML = `<option value="">Pick your department</option>` + generic.fallback_roles.map((r) => `<option>${esc(r.department)}</option>`).join("");
+  $("useDemo").addEventListener("click", () => setMode("demo"));
+  $("useReal").addEventListener("click", () => setMode("real"));
+  $("companyInput").addEventListener("focus", loadTickers, { once: true });
+  $("step1").addEventListener("submit", submitStep1);
+  $("step2").addEventListener("submit", submitStep2);
+  $("back1").addEventListener("click", () => showStep(1));
+  $("back2").addEventListener("click", () => showStep(2));
+  $("policyFile").addEventListener("change", readPolicyFile);
+  $("deptSelect").addEventListener("change", () => {
+    if (!co || !$("deptSelect").value) return;
+    co.fallbackDept = $("deptSelect").value;
+    co.surveyState = "fallback";
+    renderSurveyFor(assembleProfile(generic, co.company, null, co.genProfile, { department: co.fallbackDept }), ROLE_ID);
+    paintBuildStatus();
+  });
 
   $("sampleButtons").innerHTML += samples.map((s, i) => `<button type="button" class="btn small secondary" data-sample="${i}">${esc(s.name.replace("Sample: ", ""))}</button>`).join("");
   document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
@@ -290,10 +401,11 @@ function buildSurvey() {
 }
 
 let starred = null; // index of the starred task, or "custom", or null
-function renderTasks() {
-  const role = findRole(company, $("role").value);
+let currentRoleId = "";
+function renderTasks(roleId) {
+  currentRoleId = roleId;
+  const role = findRole(company, roleId);
   starred = null;
-  $("roleLabel").textContent = role ? `${role.department} · ${role.label}` : "";
   $("tasks").innerHTML = role ? role.tasks.map((t, i) => `<div class="task">
       <input type="checkbox" name="task" value="${i}" id="t${i}">
       <label for="t${i}">${esc(t)}</label>
@@ -328,20 +440,206 @@ function updatePctTotal() {
 }
 
 function readSurvey() {
-  const role = findRole(company, $("role").value);
+  const role = findRole(company, currentRoleId);
   const tasks = [];
   if (role) document.querySelectorAll("input[name=task]:checked").forEach((c) => {
     const i = Number(c.value);
     tasks.push({ label: role.tasks[i], pct: Number(document.querySelector(`[data-pct="${i}"]`).value) || 0, custom: false, starred: String(i) === starred });
   });
   return {
-    role_id: $("role").value,
+    role_id: currentRoleId,
     region: document.querySelector("input[name=region]:checked").value,
     tasks,
     data_types: [...document.querySelectorAll("input[name=dtype]:checked")].map((c) => c.value),
     ai_tools: [...document.querySelectorAll("input[name=aitool]:checked")].map((c) => c.value),
     ai_frequency: $("freq").value,
   };
+}
+
+// ---------- company and role (step 1) ----------
+let tickers = null; // [[ticker, name], ...] or [] if the list isn't there
+async function loadTickers() {
+  if (tickers) return tickers;
+  try {
+    const r = await fetch("config/tickers.json");
+    tickers = r.ok ? (await r.json()).rows || [] : [];
+  } catch { tickers = []; }
+  $("companyInput").addEventListener("input", suggestTickers);
+  return tickers;
+}
+const normName = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\b(inc|corp|corporation|co|company|ltd|plc|holdings?|group|the)\b/g, " ").replace(/\s+/g, " ").trim();
+function suggestTickers() {
+  const q = $("companyInput").value.trim();
+  if (!tickers?.length || q.length < 2) { $("tickerList").innerHTML = ""; return; }
+  const up = q.toUpperCase(), low = q.toLowerCase();
+  const hits = [];
+  for (const [t, n] of tickers) {
+    if (t === up || t.startsWith(up) || n.toLowerCase().includes(low)) hits.push([t, n]);
+    if (hits.length >= 12) break;
+  }
+  $("tickerList").innerHTML = hits.map(([t, n]) => `<option value="${esc(`${n} (${t})`)}">`).join("");
+}
+// Returns { name, ticker }, or null when the list is loaded and has no match.
+function resolveCompany(text) {
+  const s = text.trim();
+  const m = s.match(/^(.*)\(([A-Za-z0-9.\-]{1,12})\)\s*$/);
+  const list = tickers || [];
+  if (!list.length) return m ? { name: m[1].trim(), ticker: m[2].toUpperCase() } : { name: s, ticker: /^[A-Za-z.\-]{1,5}$/.test(s) ? s.toUpperCase() : "" };
+  const tryTicker = (m ? m[2] : s).toUpperCase();
+  const hit = list.find(([t]) => t === tryTicker) || list.find(([, n]) => normName(n) === normName(m ? m[1] : s));
+  return hit ? { ticker: hit[0], name: hit[1] } : null;
+}
+
+async function submitStep1(e) {
+  e.preventDefault();
+  $("step1Error").textContent = "";
+  if (isDemoMode()) {
+    const roleId = $("role").value;
+    if (!findRole(demo, roleId)) { $("step1Error").textContent = "Pick a role."; return; }
+    co = null;
+    renderSurveyFor(demo, roleId);
+    setCompanyLine(demo);
+    paintBuildStatus();
+    showStep(2);
+    return;
+  }
+  const text = $("companyInput").value;
+  const role = $("roleInput").value.trim();
+  if (text.trim().length < 1) { $("step1Error").textContent = "Type your company's name or ticker."; return; }
+  if (role.length < 2) { $("step1Error").textContent = "Type your role."; return; }
+  if (!live) { $("step1Error").textContent = "Live mode isn't connected yet, so only the demo company works right now."; return; }
+  await loadTickers();
+  const company = resolveCompany(text);
+  if (!company) { $("step1Error").textContent = "That isn't on the list of U.S.-listed public companies. This works for public companies only for now, or try the demo company."; return; }
+  // Same company and role as last time: keep what's already built.
+  if (co && co.company.ticker === company.ticker && co.company.name === company.name && co.role === role && co.surveyState !== "failed") { showStep(2); return; }
+  startBackground(company, role);
+  showStep(2);
+}
+
+// ---------- background builds (while the person writes their goal) ----------
+async function callCompany(body) {
+  let last;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetch("/api/company", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) return data;
+      last = data;
+      if (r.status === 400 || r.status === 422 || r.status === 503) break; // retrying won't help
+    } catch (err) { last = { message: "Couldn't reach the server." }; }
+  }
+  throw last || {};
+}
+
+function startBackground(company, role) {
+  const prev = co;
+  const mine = { company, role, surveyState: "pending", profileState: "pending", genSurvey: null, genProfile: null, fallbackDept: null, t0: Date.now() };
+  co = mine;
+  // Same company, new role: keep the company profile that's already built or building.
+  const sameCompany = prev && prev.company.name === company.name && prev.company.ticker === company.ticker && prev.profileState !== "failed";
+  setCompanyLine({ name: company.ticker ? `${company.name} (${company.ticker})` : company.name });
+  $("fallbackDept").hidden = true;
+  $("deptSelect").value = "";
+  paintBuildStatus();
+
+  mine.surveyPromise = callCompany({ step: "survey", company, role }).then((data) => {
+    if (co !== mine) return;
+    const g = data.result;
+    if (data.company) mine.company = data.company;
+    if (!g.recognized_public_company) {
+      mine.surveyState = "rejected";
+      showStep(1);
+      $("step1Error").textContent = `Claude doesn't recognize "${company.name}" as a public company. Check the spelling, or try the demo company.`;
+      return;
+    }
+    if (!g.role_ok) {
+      mine.surveyState = "rejected";
+      showStep(1);
+      $("step1Error").textContent = g.role_message || "Claude couldn't make sense of that role. Try typing it another way.";
+      return;
+    }
+    mine.genSurvey = g;
+    if (!tickers?.length && g.company_name) mine.company.name = g.company_name;
+    mine.surveyState = "ready";
+    mine.surveyMs = data.ms;
+    renderSurveyFor(assembleProfile(generic, mine.company, g, mine.genProfile), ROLE_ID);
+    paintBuildStatus();
+  }).catch((err) => {
+    if (co !== mine) return;
+    if (err?.error === "not_public") { mine.surveyState = "rejected"; showStep(1); $("step1Error").textContent = err.message; return; }
+    mine.surveyState = "failed";
+    $("fallbackDept").hidden = false;
+    paintBuildStatus();
+  });
+
+  if (sameCompany) {
+    mine.genProfile = prev.genProfile;
+    mine.profileState = prev.profileState;
+    mine.profilePromise = prev.profilePromise.then(() => {
+      if (co !== mine) return;
+      mine.genProfile = prev.genProfile;
+      mine.profileState = prev.profileState;
+      paintBuildStatus();
+    });
+    return;
+  }
+  // Always record the result on its own object, so a later role change at the same company can reuse it.
+  mine.profilePromise = callCompany({ step: "profile", company }).then((data) => {
+    mine.genProfile = data.result;
+    mine.profileState = "ready";
+    mine.profileMs = data.ms;
+    if (co === mine) paintBuildStatus();
+  }).catch(() => {
+    mine.profileState = "failed";
+    if (co === mine) paintBuildStatus();
+  });
+}
+
+function paintBuildStatus() {
+  const el = $("buildStatus");
+  if (!co) { el.textContent = ""; $("next2").disabled = false; return; }
+  const who = co.company.name;
+  const s = co.surveyState;
+  el.textContent = s === "pending" ? `Building your survey for ${who} while you write…`
+    : s === "ready" ? `Your survey for ${who} is ready.${co.profileState === "pending" ? " Still building the company profile in the background." : ""}`
+    : s === "fallback" ? `Using general tasks for ${co.fallbackDept}.`
+    : s === "failed" ? `Couldn't tailor the survey to your role. Pick your department to use general tasks instead, or go back and try again.`
+    : "";
+  $("next2").disabled = s === "pending" || s === "failed";
+  $("next2").textContent = s === "pending" ? "Building your survey…" : "Next: your tasks";
+}
+
+// ---------- goal and policy (step 2) ----------
+let policy = null; // { pdf } or { text, name } read from the file input
+function readPolicyFile() {
+  const f = $("policyFile").files[0];
+  policy = null;
+  $("policyStatus").textContent = "";
+  if (!f) return;
+  const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+  if (f.size > (isPdf ? 2_000_000 : 200_000)) { $("policyStatus").textContent = "That file is too big. Use a PDF under 2 MB, or paste the parts about AI, data and tools."; $("policyFile").value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (isPdf) policy = { pdf: String(reader.result).split(",")[1] || "", name: f.name };
+    else policy = { text: String(reader.result).slice(0, 60000), name: f.name };
+    $("policyStatus").textContent = `Added: ${f.name}. Used for this plan only.`;
+  };
+  reader.onerror = () => { $("policyStatus").textContent = "Couldn't read that file."; };
+  if (isPdf) reader.readAsDataURL(f); else reader.readAsText(f);
+}
+function currentPolicy() {
+  if (policy) return policy.pdf ? { pdf: policy.pdf } : { text: policy.text };
+  const t = $("policyText").value.trim();
+  return t ? { text: t } : null;
+}
+
+function submitStep2(e) {
+  e.preventDefault();
+  if (co && co.surveyState === "failed") { $("step2Error").textContent = "Pick your department first."; return; }
+  if (co && co.surveyState === "pending") return;
+  $("step2Error").textContent = "";
+  showStep(3);
 }
 
 // ---------- progress bar ----------
@@ -361,7 +659,7 @@ function startProgress() {
     const pct = Math.min(92, 100 * (1 - Math.exp(-s / 9))); // eases toward 92% while waiting
     $("progressFill").style.width = `${pct}%`;
     const stage = [...STAGES].reverse().find(([p]) => pct >= p)[1];
-    $("progressStage").innerHTML = `${esc(stage)}… <span>${Math.round(s)}s · usually 10 to 20 seconds</span>`;
+    $("progressStage").innerHTML = `${esc(stage)}… <span>${Math.round(s)}s · usually 20 to 30 seconds</span>`;
   };
   tick();
   progressTimer = setInterval(tick, 400);
@@ -380,29 +678,46 @@ async function submitSurvey(e) {
   const errors = validateSurvey(survey, company);
   if (errors.length) { $("formError").textContent = errors.join(" "); return; }
 
+  const isReal = Boolean(co) && company !== demo;
   if (!live) return fallbackToSample(survey, "Live mode isn't connected yet.");
   const btn = $("submitBtn");
   btn.disabled = true; btn.textContent = "Claude is working…";
   startProgress();
   let ok = false;
   try {
-    const r = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(survey) });
+    // Give the company profile up to 10 more seconds; if it isn't there, the plan uses the generic profile.
+    if (isReal && co.profileState === "pending") {
+      $("progressStage").textContent = `Finishing the profile for ${co.company.name}…`;
+      await Promise.race([co.profilePromise, new Promise((r) => setTimeout(r, 10000))]);
+    }
+    const body = { survey, goal: $("goal").value.trim(), policy: currentPolicy() };
+    let profile = demo;
+    if (isReal) {
+      body.company = co.company;
+      body.gen = { survey: co.genSurvey, profile: co.genProfile, fallback_department: co.fallbackDept };
+      profile = assembleProfile(generic, co.company, co.genSurvey, co.genProfile, { department: co.fallbackDept });
+    }
+    const r = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
-      if (data.error === "no_key") return fallbackToSample(survey, data.message);
+      if (data.error === "no_key" && !isReal) return fallbackToSample(survey, data.message);
       $("formError").textContent = data.message || "Something went wrong. Please try again.";
       return;
     }
     ok = true;
-    const resp = { id: `live-${Date.now()}`, source: "live", survey, raw: data.raw, ai_office_confirmed: [], model: data.model, at: new Date().toISOString() };
-    // Saved without names. Custom task text goes to Claude but isn't saved.
-    const saved = { ...resp, survey: { ...survey, tasks: survey.tasks.map((t) => (t.custom ? { ...t, label: "Custom task" } : t)) } };
-    saveLocal([...loadLocal(), saved]);
-    current = resp;
+    const resp = { id: `live-${Date.now()}`, source: "live", survey, raw: data.raw, ai_office_confirmed: [], model: data.model, at: new Date().toISOString(), used_policy: Boolean(body.policy) };
+    if (isReal) {
+      resp.company = co.company;
+      resp.gen = body.gen;
+      resp.profile_note = co.genProfile ? "" : "The tailored company profile wasn't ready, so this plan used the generic profile.";
+    }
+    // Saved without names. The goal and the policy go to Claude but aren't saved; only Claude's short goal theme is.
+    saveLocal([...loadLocal(), resp]);
+    current = { ...resp, profile };
     renderPlan();
     show("plan");
   } catch {
-    $("formError").textContent = "Couldn't reach the server. Try a sample employee.";
+    $("formError").textContent = "Couldn't reach the server. Try again, or try a sample employee.";
   } finally {
     stopProgress(ok);
     btn.disabled = false; btn.textContent = "Get my use cases";
@@ -417,6 +732,13 @@ function fallbackToSample(survey, why) {
   show("plan");
 }
 
+// A saved response's company profile: the demo, or rebuilt from what the background calls returned.
+function profileFor(resp) {
+  if (resp.profile) return resp.profile;
+  if (!resp.company) return demo;
+  return assembleProfile(generic, resp.company, resp.gen?.survey || null, resp.gen?.profile || null, { department: resp.gen?.fallback_department });
+}
+
 // ---------- flag key ----------
 const flagKey = () => `<div class="card key"><span><span class="pill green">Green</span> <b>Ship now.</b> Approved tool, data cleared.</span>
   <span><span class="pill yellow">Yellow</span> <b>One fix first,</b> like a Legal check or AI Office approval.</span>
@@ -424,7 +746,7 @@ const flagKey = () => `<div class="card key"><span><span class="pill green">Gree
   <span><span class="pill bet">Bigger bet</span> <b>An agent runs the whole workflow</b> and a person approves.</span></div>`;
 
 // ---------- personal plan ----------
-function ucCard(u, i) {
+function ucCard(u, i, C) {
   const confirmed = (current.ai_office_confirmed || []).includes(i);
   return `<div class="card uc ${u.flag}">
     ${u.kind === "bigger_bet" ? `<span class="pill bet">Bigger bet</span> ` : ""}<span class="pill ${u.flag}">${flagName[u.flag]}</span>
@@ -441,19 +763,21 @@ function ucCard(u, i) {
       <dt>Why this flag</dt><dd>${esc(u.flag_reason)}${u.guidelines.length ? ` <span class="hint">(guideline ${u.guidelines.join(", ")})</span>` : ""}</dd>
       ${u.first_step ? `<dt>Do this first</dt><dd>${esc(u.first_step)}</dd>` : ""}
       ${u.compliant_alternative ? `<dt>Allowed today</dt><dd>${esc(u.compliant_alternative)}</dd>` : ""}
+      ${u.policy_note ? `<dt>Your policy</dt><dd>${esc(u.policy_note)}</dd>` : ""}
       ${u.rule_notes.length ? `<dt>Rule check</dt><dd>${u.rule_notes.map(esc).join(" ")}</dd>` : ""}
     </dl>
     <div class="hint">${u.kind === "bigger_bet" ? "Prompt to scope it" : "Starter prompt"}</div>
     <div class="prompt">${esc(u.starter_prompt)}</div>
     <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
       <button class="btn small secondary" data-copy="${i}" type="button">Copy prompt</button>
-      ${u.suggest_ai_office ? (confirmed ? `<span class="hint">Sent to the ${esc(company.ai_owner.name)}.</span>` : `<button class="btn small" data-office="${i}" type="button">Send to the ${esc(company.ai_owner.name)}</button>`) : ""}
+      ${u.suggest_ai_office ? (confirmed ? `<span class="hint">Sent to the ${esc(C.ai_owner.name)}.</span>` : `<button class="btn small" data-office="${i}" type="button">Send to the ${esc(C.ai_owner.name)}</button>`) : ""}
     </div>
   </div>`;
 }
 
 function renderPlan() {
-  const p = processResponse(current.survey, current.raw, company);
+  const C = profileFor(current);
+  const p = processResponse(current.survey, current.raw, C);
   const t = p.totals;
   const isSample = current.source === "sample";
   const idx = p.use_cases.map((u, i) => [u, i]);
@@ -461,21 +785,23 @@ function renderPlan() {
   const bets = idx.filter(([u]) => u.kind === "bigger_bet");
   let html = "";
   if (current.fallbackNote) html += `<div class="notice">${esc(current.fallbackNote)}</div>`;
+  if (current.profile_note) html += `<div class="notice">${esc(current.profile_note)}</div>`;
   html += `<div class="card"><h2>${isSample ? esc(current.name) : "Your AI plan"}</h2>
-    <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)}${isSample ? " · sample employee" : ""}</p>
-    <p class="lede">${isSample ? "This person" : "You"} could save ${hrs(t.quick_low, t.quick_high)} a week starting Monday${bets.length ? `, plus ${hrs(t.bet_low, t.bet_high)} more once the ${esc(company.ai_owner.name)} approves the bigger bets` : ""}.</p>
+    <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)} · ${C === demo ? "demo company" : esc(C.name)}${isSample ? " · sample employee" : ""}${current.used_policy ? " · checked against your AI policy" : ""}</p>
+    <p class="lede">${isSample ? "This person" : "You"} could save ${hrs(t.quick_low, t.quick_high)} a week starting Monday${bets.length ? `, plus ${hrs(t.bet_low, t.bet_high)} more once the ${esc(C.ai_owner.name)} approves the bigger bets` : ""}.</p>
     <p>${esc(current.raw.note_for_employee)}</p>
     <div class="summary">
       <div class="stat lead"><div class="k">Time saved · quick wins</div><div class="n">${hrs(t.quick_low, t.quick_high)}</div><div class="l">per week, starting Monday · ${weekPct(t.quick_low, t.quick_high)} of a 40-hour week</div></div>
-      ${bets.length ? `<div class="stat"><div class="k">Time saved · bigger bets</div><div class="n">${hrs(t.bet_low, t.bet_high)}</div><div class="l">more per week, once the ${esc(company.ai_owner.name)} approves · ${weekPct(t.bet_low, t.bet_high)} of the week</div></div>` : ""}
+      ${bets.length ? `<div class="stat"><div class="k">Time saved · bigger bets</div><div class="n">${hrs(t.bet_low, t.bet_high)}</div><div class="l">more per week, once the ${esc(C.ai_owner.name)} approves · ${weekPct(t.bet_low, t.bet_high)} of the week</div></div>` : ""}
       ${t.blocked_high ? `<div class="stat"><div class="k">Waiting on a decision</div><div class="n">${hrs(t.blocked_low, t.blocked_high)}</div><div class="l">per week, behind red flags</div></div>` : ""}
       <div class="stat"><div class="k">Time surveyed</div><div class="n">${fmtHours(Math.round(t.surveyed_hours * 2) / 2)} h</div><div class="l">per week across the tasks you picked</div></div>
     </div>
     ${t.check_this ? `<p class="notice" style="margin-top:12px">Check this: the quick wins alone come to more than a quarter of the time you surveyed. AI may be overestimating, or may not understand the work. High numbers get reviewed, not blocked.</p>` : ""}
   </div>`;
   html += flagKey();
-  if (quick.length) html += `<div class="section-title">Ship Monday</div>` + quick.map(([u, i]) => ucCard(u, i)).join("");
-  if (bets.length) html += `<div class="section-title">Bigger bets: let an agent run it</div>` + bets.map(([u, i]) => ucCard(u, i)).join("");
+  if (quick.length) html += `<div class="section-title">Ship Monday</div>` + quick.map(([u, i]) => ucCard(u, i, C)).join("");
+  if (bets.length) html += `<div class="section-title">Bigger bets: let an agent run it</div>` + bets.map(([u, i]) => ucCard(u, i, C)).join("");
+  if (C !== demo) html += `<div class="card"><h3>About this company profile</h3><p class="hint">${esc(C.disclaimer)}</p><p>${esc(C.context.summary)}</p>${C.context.facts.length ? `<ul>${C.context.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}<p class="hint">Value levers it aims at: ${C.value_levers.levers.map((l) => esc(l.name)).join(" · ")}. Role, tasks and salary range: ${esc(p.role?.label || "Assumed")}.</p></div>`;
   html += `<p class="hint">Adoption levels adapted from Tenex's public AI strategy playbook. ${current.model ? `Generated by ${esc(current.model)}.` : ""}</p>`;
   $("planBody").innerHTML = html;
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
@@ -491,12 +817,27 @@ function renderPlan() {
 }
 
 // ---------- leadership view ----------
+const companyKey = (r) => (r.company ? (r.company.ticker || r.company.name) : "demo");
 function renderLeaders() {
-  const local = loadLocal();
-  const useSamples = $("includeSamples").checked;
+  const all = loadLocal();
+  // One company at a time: the demo company, or a real company entered in this browser.
+  const keys = [...new Set(["demo", ...all.map(companyKey)])];
+  const names = Object.fromEntries(all.filter((r) => r.company).map((r) => [companyKey(r), r.company.ticker ? `${r.company.name} (${r.company.ticker})` : r.company.name]));
+  const sel = $("leadersCompany");
+  const was = sel.value || (current?.company ? companyKey(current) : "demo");
+  sel.innerHTML = keys.map((k) => `<option value="${esc(k)}">${k === "demo" ? "Demo company" : esc(names[k])}</option>`).join("");
+  sel.value = keys.includes(was) ? was : "demo";
+  const key = sel.value;
+  const isDemo = key === "demo";
+  $("includeSamplesWrap").hidden = !isDemo;
+  const local = all.filter((r) => companyKey(r) === key).map((r) => (isDemo ? r : { ...r, profile: profileFor(r) }));
+  const useSamples = isDemo && $("includeSamples").checked;
   const responses = [...(useSamples ? samples : []), ...local];
-  $("leadersSource").textContent = `${useSamples ? samples.length : 0} sample employees (labeled) and ${local.length} live response${local.length === 1 ? "" : "s"} from this browser.`;
+  $("leadersSource").textContent = isDemo
+    ? `${useSamples ? samples.length : 0} sample employees (labeled) and ${local.length} live response${local.length === 1 ? "" : "s"} from this browser.`
+    : `${local.length} live response${local.length === 1 ? "" : "s"} from this browser. Each person's company profile is Assumed, built by Claude.`;
   if (!responses.length) { $("leadersBody").innerHTML = `<div class="card"><p>No responses yet.</p></div>`; return; }
+  const company = isDemo ? demo : local[0].profile;
   const R = rollup(responses, company);
   const va = company.value_assumptions;
   const T = R.totals;
@@ -543,6 +884,9 @@ function renderLeaders() {
   h += `<div class="card"><h2>${esc(company.ai_owner.name)} queue</h2>${R.queue.length ? `<div class="scroll"><table><tr><th>Idea</th><th>Who</th><th>Level</th><th>Flag</th></tr>
     ${R.queue.map((q) => `<tr><td>${esc(q.title)}</td><td>${esc(q.role)}</td><td>${q.adoption_level}</td><td><span class="pill ${q.flag}">${q.flag}</span></td></tr>`).join("")}</table></div>` : `<p class="hint">No ideas sent yet.</p>`}</div>`;
 
+  h += `<div class="card"><h2>What people want from AI</h2>${R.goals.length ? `<table><tr><th>Theme</th><th class="num">People</th></tr>${R.goals.map((g) => `<tr><td>${esc(g.theme)}</td><td class="num">${g.count}</td></tr>`).join("")}</table>` : `<p class="hint">No goals written yet. Themes appear here when people answer question 2.</p>`}
+    <p class="hint">Claude sums up each person's goal in a few words. The goal itself isn't saved.</p></div>`;
+
   h += `<div class="card"><h2>Where time goes</h2><table><tr><th>Department</th><th class="num">Hours surveyed per week</th></tr>
     ${Object.entries(R.deptHours).map(([d, x]) => `<tr><td>${esc(d)}</td><td class="num">${fmtHours(Math.round(x * 2) / 2)}</td></tr>`).join("")}</table>
     <h3 style="margin-top:16px">Tasks people most want help with</h3><ul>${R.handOff.map((t) => `<li>${esc(t.task)} <span class="hint">(${esc(t.role)}, ${t.pct ?? Math.round(t.hours / 0.4)}% of the week)</span></li>`).join("") || `<li class="hint">None starred yet.</li>`}</ul></div>`;
@@ -553,20 +897,26 @@ function renderLeaders() {
   $("leadersBody").innerHTML = h;
 }
 $("includeSamples").addEventListener("change", renderLeaders);
+$("leadersCompany").addEventListener("change", renderLeaders);
 $("resetBtn").addEventListener("click", () => { saveLocal([]); renderLeaders(); });
 
 // ---------- start ----------
 async function start() {
-  company = await (await fetch("config/companies/housewares-650m.json")).json();
-  samples = (await (await fetch("demo/samples.json")).json()).samples;
-  $("companyLine").textContent = `Demo company: ${company.name}, anonymized and built from public information. Not affiliated with it.`;
+  [demo, generic, samples] = await Promise.all([
+    fetch("config/companies/housewares-650m.json").then((r) => r.json()),
+    fetch("config/companies/generic.json").then((r) => r.json()),
+    fetch("demo/samples.json").then((r) => r.json()).then((d) => d.samples),
+  ]);
+  company = demo;
   buildSurvey();
   try {
     const r = await fetch("/api/generate");
     const s = r.ok ? await r.json() : {};
     live = Boolean(s.live);
+    setMode(live ? "real" : "demo");
     $("status").textContent = live ? `Live mode on: answers go to Claude (${s.model}).` : "Demo mode: live answers aren't connected yet, so the sample employees show how results look.";
   } catch {
+    setMode("demo");
     $("status").textContent = "Demo mode: sample employees only.";
   }
 }

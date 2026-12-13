@@ -1,0 +1,358 @@
+{
+ "id": "generic",
+ "name": "your company",
+ "disclaimer": "Built by Claude from its own general knowledge of the company, with no web search. Everything is Assumed and may be out of date. Not affiliated with or endorsed by the company.",
+ "labels": {
+  "Published": "From the company's filings, earnings materials or job postings",
+  "Similar company": "From a job posting for the same role at a similar company",
+  "Assumed": "A placeholder a real client would confirm or replace"
+ },
+ "context": {
+  "label": "Assumed",
+  "summary": "A public company. Claude fills this in from what it knows.",
+  "facts": []
+ },
+ "value_levers": {
+  "label": "Assumed",
+  "note": "Use cases should aim first at growing revenue, cutting cost and working capital, and serving customers better, not only at saving hours.",
+  "levers": [
+   {
+    "id": "L1",
+    "name": "Revenue growth",
+    "kpi": "Sales won, pipeline conversion and revenue per customer"
+   },
+   {
+    "id": "L2",
+    "name": "Operating cost",
+    "kpi": "Cost per transaction and spend under contract"
+   },
+   {
+    "id": "L3",
+    "name": "Cash and working capital",
+    "kpi": "Days sales outstanding, days payable and inventory turns"
+   },
+   {
+    "id": "L4",
+    "name": "Customer experience and retention",
+    "kpi": "Retention, satisfaction and time to resolve"
+   },
+   {
+    "id": "L5",
+    "name": "Forecast and decision speed",
+    "kpi": "Forecast error and time to answer a business question"
+   },
+   {
+    "id": "L6",
+    "name": "Risk and compliance",
+    "kpi": "Audit findings, errors caught and fines avoided"
+   }
+  ]
+ },
+ "approved_tools": {
+  "label": "Assumed",
+  "tools": [
+   {
+    "id": "claude_enterprise",
+    "name": "Claude (company Enterprise account)",
+    "who": "All office employees",
+    "allowed": [
+     "Public",
+     "Internal",
+     "Confidential"
+    ],
+    "restricted_note": "Restricted data only for a use case the AI Office has approved"
+   },
+   {
+    "id": "software_ai",
+    "name": "AI features in software you already use (ERP, CRM, HR, email and meeting tools)",
+    "who": "Anyone who uses that software",
+    "allowed": [
+     "Public",
+     "Internal",
+     "Confidential"
+    ],
+    "needs_it_enablement": true,
+    "restricted_note": "Same data the software already handles, once IT has turned the feature on. Restricted data still needs an approved use case"
+   },
+   {
+    "id": "public_free",
+    "name": "Public AI tools on free or personal accounts",
+    "who": "Anyone",
+    "allowed": [
+     "Public"
+    ]
+   },
+   {
+    "id": "supervised_automation",
+    "name": "Supervised automation (a Claude agent connected to company systems, built with the AI Office)",
+    "who": "Built with the AI Office for a named owner",
+    "allowed": [
+     "Public",
+     "Internal",
+     "Confidential"
+    ],
+    "needs_ai_office_approval": true,
+    "restricted_note": "Needs AI Office approval first. Must meet guideline 12: a named owner, a person approves before it changes records, orders or prices or contacts anyone outside the company, and it logs what it did. Restricted data still needs an approved use case"
+   }
+  ],
+  "approved_restricted_use_cases": []
+ },
+ "data_types": {
+  "label": "Assumed",
+  "note": "General data types every company has. Claude adds the ones specific to the role and company.",
+  "items": [
+   {
+    "id": "public_materials",
+    "label": "Public materials: website, press releases, filings and earnings once released",
+    "category": "Public"
+   },
+   {
+    "id": "internal_docs",
+    "label": "Procedures, training materials, help articles",
+    "category": "Internal"
+   },
+   {
+    "id": "meeting_notes",
+    "label": "Meeting notes with no Confidential content",
+    "category": "Internal"
+   },
+   {
+    "id": "forecasts_budgets",
+    "label": "Forecasts, budgets and plans",
+    "category": "Confidential"
+   },
+   {
+    "id": "sales_data",
+    "label": "Sales, pricing and margin data",
+    "category": "Confidential"
+   },
+   {
+    "id": "contracts",
+    "label": "Contracts with customers and vendors",
+    "category": "Confidential"
+   },
+   {
+    "id": "po_invoices",
+    "label": "Purchase orders and invoices",
+    "category": "Confidential"
+   },
+   {
+    "id": "system_config",
+    "label": "System configurations and code",
+    "category": "Confidential"
+   },
+   {
+    "id": "everyday_personal",
+    "label": "Everyday personal details (names, titles, contact info)",
+    "category": "Confidential"
+   },
+   {
+    "id": "payroll",
+    "label": "Payroll, pay rates and benefits elections",
+    "category": "Restricted"
+   },
+   {
+    "id": "background_checks",
+    "label": "Background, criminal and credit check results",
+    "category": "Restricted"
+   },
+   {
+    "id": "performance_records",
+    "label": "Performance, disciplinary and investigation records",
+    "category": "Restricted"
+   },
+   {
+    "id": "health_leave",
+    "label": "Health and leave information",
+    "category": "Restricted"
+   },
+   {
+    "id": "gov_id_bank",
+    "label": "Government ID numbers and bank or card details",
+    "category": "Restricted"
+   },
+   {
+    "id": "unreleased_results",
+    "label": "Unreleased results and deal work (inside information)",
+    "category": "Restricted"
+   }
+  ]
+ },
+ "brands_and_claims": {
+  "inside_information": {
+   "label": "Assumed",
+   "text": "The company is publicly listed. Unreleased results, deal work and buyback plans are inside information until announced (guideline 4)."
+  }
+ },
+ "ai_owner": {
+  "label": "Assumed",
+  "name": "AI Office",
+  "text": "A small working group drawn from IT, Legal, Finance and the business, aiming to decide within two weeks."
+ },
+ "value_assumptions": {
+  "label": "Assumed",
+  "weeks_per_year": 46,
+  "loaded_cost_multiplier": 1.3,
+  "hours_per_year": 2080,
+  "fit_bands": {
+   "automate": [
+    0.5,
+    0.8
+   ],
+   "high": [
+    0.3,
+    0.5
+   ],
+   "medium": [
+    0.15,
+    0.3
+   ],
+   "low": [
+    0.05,
+    0.15
+   ]
+  },
+  "check_this_share": 0.25,
+  "salary_note": "Salary ranges are Assumed market ranges for the role. A real client replaces them with its own posted or internal ranges.",
+  "hours_per_week": 40,
+  "note_week": "Task time is asked as % of the work week and converted at an Assumed 40-hour week."
+ },
+ "departments": [],
+ "fallback_roles": [
+  {
+   "department": "Finance",
+   "title": "Finance role",
+   "salary": [
+    90000,
+    130000
+   ],
+   "tasks": [
+    "Close the books each month",
+    "Build forecasts and budgets",
+    "Prepare reports and dashboards for leaders",
+    "Reconcile accounts and chase differences",
+    "Answer questions from auditors and leaders"
+   ]
+  },
+  {
+   "department": "Human Resources",
+   "title": "HR role",
+   "salary": [
+    75000,
+    115000
+   ],
+   "tasks": [
+    "Answer employee questions about policies and benefits",
+    "Coordinate hiring and onboarding",
+    "Prepare HR reports and headcount data",
+    "Draft job descriptions and offer letters",
+    "Support managers on employee relations"
+   ]
+  },
+  {
+   "department": "Procurement",
+   "title": "Procurement role",
+   "salary": [
+    80000,
+    120000
+   ],
+   "tasks": [
+    "Compare supplier quotes",
+    "Draft and review contracts with suppliers",
+    "Track purchase orders and deliveries",
+    "Check invoices against contracts",
+    "Report on spend and savings"
+   ]
+  },
+  {
+   "department": "IT",
+   "title": "IT role",
+   "salary": [
+    95000,
+    140000
+   ],
+   "tasks": [
+    "Answer help desk tickets",
+    "Write and update documentation",
+    "Manage access requests",
+    "Configure and test systems",
+    "Report on system issues and projects"
+   ]
+  },
+  {
+   "department": "Sales",
+   "title": "Sales role",
+   "salary": [
+    80000,
+    140000
+   ],
+   "tasks": [
+    "Research accounts before meetings",
+    "Write proposals and follow-up emails",
+    "Update the CRM and forecast",
+    "Prepare pricing and quotes",
+    "Report on pipeline and results"
+   ]
+  },
+  {
+   "department": "Marketing",
+   "title": "Marketing role",
+   "salary": [
+    75000,
+    125000
+   ],
+   "tasks": [
+    "Write campaign copy and content",
+    "Plan and track campaigns",
+    "Analyze campaign results",
+    "Research customers and competitors",
+    "Prepare marketing reports"
+   ]
+  },
+  {
+   "department": "Operations",
+   "title": "Operations role",
+   "salary": [
+    70000,
+    115000
+   ],
+   "tasks": [
+    "Plan schedules and capacity",
+    "Track orders, shipments or service levels",
+    "Investigate and fix process problems",
+    "Prepare operations reports",
+    "Coordinate with vendors and other teams"
+   ]
+  },
+  {
+   "department": "Customer Service",
+   "title": "Customer service role",
+   "salary": [
+    50000,
+    75000
+   ],
+   "tasks": [
+    "Answer customer emails and chats",
+    "Look up orders and accounts",
+    "Resolve complaints and escalations",
+    "Update knowledge base articles",
+    "Report on common issues"
+   ]
+  },
+  {
+   "department": "Legal and Compliance",
+   "title": "Legal or compliance role",
+   "salary": [
+    110000,
+    180000
+   ],
+   "tasks": [
+    "Review and redline contracts",
+    "Answer policy questions from the business",
+    "Track regulatory changes",
+    "Prepare compliance reports and training",
+    "Manage matters and deadlines"
+   ]
+  }
+ ]
+}
