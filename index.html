@@ -131,7 +131,7 @@
     <div class="topline"><span>Employee AI Accelerator</span><button class="themebtn" id="themeBtn" type="button">Dark mode</button></div>
     <h1>Find the AI work <span class="hl">worth doing.</span></h1>
     <p class="tagline">The highest-value AI work across a company in a week: what ships Monday, and which agents to build next.</p>
-    <div class="company" id="companyLine">Demo company: loading…</div>
+    <div class="company" id="companyLine">Type a public company to start.</div>
     <nav>
       <button data-view="survey" class="active">Take the survey</button>
       <button data-view="plan">Your plan</button>
@@ -147,8 +147,7 @@
   <section class="view active" id="view-survey">
     <div class="card" id="introCard">
       <h2>Six questions, about five minutes</h2>
-      <p class="hint">Type your company and role, or try the demo company. Use your real tasks, but don't type in confidential details. Answers are saved without your name.</p>
-      <div class="samples" id="sampleButtons"><span class="hint">Or see a sample employee at the demo company:</span></div>
+      <p class="hint">Type your company and role. Use your real tasks, but don't type in confidential details. Answers are saved without your name.</p>
     </div>
 
     <!-- STEP 1: company and role -->
@@ -163,17 +162,11 @@
           <input type="text" id="roleInput" list="roleList" maxlength="100" placeholder="For example: Accounts payable specialist" style="width:100%">
           <datalist id="roleList"></datalist>
           <div class="hint" style="margin-top:8px">Public companies only for now. Claude builds the company profile from what it already knows, with no web search, so it's labeled Assumed.</div>
-          <p style="margin:12px 0 0"><button type="button" class="btn small secondary" id="useDemo">Use the demo company instead</button></p>
-        </div>
-        <div id="demoFields" hidden>
-          <div class="hint">Demo company: a $650M housewares company, built from public information and anonymized.</div>
-          <select id="role" style="margin-top:8px"></select>
-          <div class="hint" id="roleLabel"></div>
-          <p style="margin:12px 0 0"><button type="button" class="btn small secondary" id="useReal">Use my own company instead</button></p>
         </div>
       </div>
       <button class="btn" type="submit">Next</button>
       <div class="error" id="step1Error"></div>
+      <div class="samples" id="sampleButtons" style="margin-top:18px"><span class="hint">No time? See a finished plan for a sample employee at an anonymized $650M housewares company:</span></div>
     </form>
 
     <!-- STEP 2: goal and optional policy -->
@@ -265,7 +258,7 @@
     <div class="card">
       <h2>How it works</h2>
       <ol>
-        <li><strong>Company and role.</strong> The employee types a public company and their role, or picks the demo company. The company is checked against the list of U.S.-listed public companies.</li>
+        <li><strong>Company and role.</strong> The employee types a public company and their role. The company is checked against the list of U.S.-listed public companies.</li>
         <li><strong>Goal, while the survey builds.</strong> While the employee writes what they want AI to help with (and, optionally, adds their company's AI policy), Claude builds two things in the background from what it already knows, with no web search: the tasks and data for that role at that company, and a short company profile with the value levers to aim at. Both are labeled Assumed.</li>
         <li><strong>Survey.</strong> The employee chooses tasks with the share of the week each takes, and says what kinds of data they work with.</li>
         <li><strong>Use cases.</strong> Claude reads the Employee AI Guidelines, the company profile, any company AI policy, the goal and the answers. Where the policy and the guidelines differ, the stricter one wins. It returns quick wins the person can start Monday, and bigger bets where an agent runs the whole workflow and a person approves.</li>
@@ -278,13 +271,13 @@
       <h3>Time and value</h3>
       <p>Task time is asked as a share of the week and converted at a 40-hour week. Claude only judges how well AI fits a task. Code does the arithmetic: task hours × the share AI can take (automate 50–80%, high 30–50%, medium 15–30%, low 5–15%). Leadership sees dollars: hours × 46 weeks × (salary midpoint × 1.3 ÷ 2,080). Red use cases count zero until approved. All bands and rates are Assumed; the real measure is a 30-day check-in.</p>
       <p class="hint">Adoption levels adapted from Tenex's public <a href="https://www.tenex.co/playbooks/build-an-ai-strategy-that-works" target="_blank" rel="noopener">AI strategy playbook</a>.</p>
-      <p class="hint"><a href="config/guidelines.md" target="_blank">Read the Employee AI Guidelines</a> · <a href="config/companies/housewares-650m.json" target="_blank">Read the demo company profile</a> · <a href="config/companies/generic.json" target="_blank">Read the generic profile used for real companies</a></p>
+      <p class="hint"><a href="config/guidelines.md" target="_blank">Read the Employee AI Guidelines</a> · <a href="config/companies/generic.json" target="_blank">Read the base company profile</a> · <a href="config/companies/housewares-650m.json" target="_blank">Read the sample employees' company profile</a></p>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  Built by Sasha Mead with Claude. Estimates are ranges built on Assumed bands, shown with their math. Not a formal policy or legal advice. The demo company is built from public information and anonymized. Profiles for real companies are built by Claude from its own knowledge and labeled Assumed. Not affiliated with or endorsed by any company.
+  Built by Sasha Mead with Claude. Estimates are ranges built on Assumed bands, shown with their math. Not a formal policy or legal advice. The sample employees' company is built from public information and anonymized. Company profiles are built by Claude from its own knowledge and labeled Assumed. Not affiliated with or endorsed by any company.
 </footer>
 
 <script type="module">
@@ -339,17 +332,9 @@ function showStep(n) {
   window.scrollTo(0, 0);
 }
 
-function setMode(mode) {
-  $("realFields").hidden = mode !== "real";
-  $("demoFields").hidden = mode !== "demo";
-  $("step1Error").textContent = "";
-  setCompanyLine(mode === "demo" ? demo : null);
-}
-const isDemoMode = () => !$("demoFields").hidden;
-
 function setCompanyLine(profile) {
-  $("companyLine").textContent = !profile || profile === demo
-    ? `Demo company: ${demo.name}, anonymized and built from public information. Not affiliated with it.`
+  $("companyLine").textContent = !profile ? "Type a public company to start."
+    : profile === demo ? `Sample employees' company: ${demo.name}, anonymized and built from public information. Not affiliated with it.`
     : `Company: ${profile.name}. Profile built by Claude from what it knows, labeled Assumed. Not affiliated with the company.`;
 }
 
@@ -366,17 +351,8 @@ function renderSurveyFor(profile, roleId) {
 }
 
 function buildSurvey() {
-  const sel = $("role");
-  sel.innerHTML = `<option value="">Pick your role from the list</option>` + demo.departments.map((d) =>
-    `<optgroup label="${esc(d.name)}">${d.roles.map((r) => `<option value="${r.id}">${esc(r.title)}</option>`).join("")}</optgroup>`).join("");
-  sel.addEventListener("change", () => {
-    const role = findRole(demo, sel.value);
-    $("roleLabel").textContent = role ? `${role.department} · ${role.label}` : "";
-  });
   $("roleList").innerHTML = COMMON_ROLES.map((r) => `<option value="${esc(r)}">`).join("");
   $("deptSelect").innerHTML = `<option value="">Pick your department</option>` + generic.fallback_roles.map((r) => `<option>${esc(r.department)}</option>`).join("");
-  $("useDemo").addEventListener("click", () => setMode("demo"));
-  $("useReal").addEventListener("click", () => setMode("real"));
   $("companyInput").addEventListener("focus", loadTickers, { once: true });
   $("step1").addEventListener("submit", submitStep1);
   $("step2").addEventListener("submit", submitStep2);
@@ -394,6 +370,7 @@ function buildSurvey() {
   $("sampleButtons").innerHTML += samples.map((s, i) => `<button type="button" class="btn small secondary" data-sample="${i}">${esc(s.name.replace("Sample: ", ""))}</button>`).join("");
   document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
     current = { ...samples[Number(b.dataset.sample)] };
+    setCompanyLine(demo);
     renderPlan();
     show("plan");
   }));
@@ -493,24 +470,14 @@ function resolveCompany(text) {
 async function submitStep1(e) {
   e.preventDefault();
   $("step1Error").textContent = "";
-  if (isDemoMode()) {
-    const roleId = $("role").value;
-    if (!findRole(demo, roleId)) { $("step1Error").textContent = "Pick a role."; return; }
-    co = null;
-    renderSurveyFor(demo, roleId);
-    setCompanyLine(demo);
-    paintBuildStatus();
-    showStep(2);
-    return;
-  }
   const text = $("companyInput").value;
   const role = $("roleInput").value.trim();
   if (text.trim().length < 1) { $("step1Error").textContent = "Type your company's name or ticker."; return; }
   if (role.length < 2) { $("step1Error").textContent = "Type your role."; return; }
-  if (!live) { $("step1Error").textContent = "Live mode isn't connected yet, so only the demo company works right now."; return; }
+  if (!live) { $("step1Error").textContent = "Live mode isn't connected yet. Tap a sample employee above to see a finished plan."; return; }
   await loadTickers();
   const company = resolveCompany(text);
-  if (!company) { $("step1Error").textContent = "That isn't on the list of U.S.-listed public companies. This works for public companies only for now, or try the demo company."; return; }
+  if (!company) { $("step1Error").textContent = "That isn't on the list of U.S.-listed public companies. This works for public companies only for now."; return; }
   // Same company and role as last time: keep what's already built.
   if (co && co.company.ticker === company.ticker && co.company.name === company.name && co.role === role && co.surveyState !== "failed") { showStep(2); return; }
   startBackground(company, role);
@@ -550,7 +517,7 @@ function startBackground(company, role) {
     if (!g.recognized_public_company) {
       mine.surveyState = "rejected";
       showStep(1);
-      $("step1Error").textContent = `Claude doesn't recognize "${company.name}" as a public company. Check the spelling, or try the demo company.`;
+      $("step1Error").textContent = `Claude doesn't recognize "${company.name}" as a public company. Check the spelling, or try the ticker.`;
       return;
     }
     if (!g.role_ok) {
@@ -787,7 +754,7 @@ function renderPlan() {
   if (current.fallbackNote) html += `<div class="notice">${esc(current.fallbackNote)}</div>`;
   if (current.profile_note) html += `<div class="notice">${esc(current.profile_note)}</div>`;
   html += `<div class="card"><h2>${isSample ? esc(current.name) : "Your AI plan"}</h2>
-    <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)} · ${C === demo ? "demo company" : esc(C.name)}${isSample ? " · sample employee" : ""}${current.used_policy ? " · checked against your AI policy" : ""}</p>
+    <p class="hint">${esc(p.role?.title)} · ${esc(p.department)} · ${esc(current.survey.region)} · ${C === demo ? "sample company (anonymized)" : esc(C.name)}${isSample ? " · sample employee" : ""}${current.used_policy ? " · checked against your AI policy" : ""}</p>
     <p class="lede">${isSample ? "This person" : "You"} could save ${hrs(t.quick_low, t.quick_high)} a week starting Monday${bets.length ? `, plus ${hrs(t.bet_low, t.bet_high)} more once the ${esc(C.ai_owner.name)} approves the bigger bets` : ""}.</p>
     <p>${esc(current.raw.note_for_employee)}</p>
     <div class="summary">
@@ -820,12 +787,13 @@ function renderPlan() {
 const companyKey = (r) => (r.company ? (r.company.ticker || r.company.name) : "demo");
 function renderLeaders() {
   const all = loadLocal();
-  // One company at a time: the demo company, or a real company entered in this browser.
+  // One company at a time: a company entered in this browser, or the sample employees' company.
   const keys = [...new Set(["demo", ...all.map(companyKey)])];
   const names = Object.fromEntries(all.filter((r) => r.company).map((r) => [companyKey(r), r.company.ticker ? `${r.company.name} (${r.company.ticker})` : r.company.name]));
   const sel = $("leadersCompany");
-  const was = sel.value || (current?.company ? companyKey(current) : "demo");
-  sel.innerHTML = keys.map((k) => `<option value="${esc(k)}">${k === "demo" ? "Demo company" : esc(names[k])}</option>`).join("");
+  const lastReal = [...all].reverse().find((r) => r.company);
+  const was = sel.value || (current?.company ? companyKey(current) : lastReal ? companyKey(lastReal) : "demo");
+  sel.innerHTML = keys.map((k) => `<option value="${esc(k)}">${k === "demo" ? "Sample employees (anonymized housewares company)" : esc(names[k])}</option>`).join("");
   sel.value = keys.includes(was) ? was : "demo";
   const key = sel.value;
   const isDemo = key === "demo";
@@ -913,12 +881,10 @@ async function start() {
     const r = await fetch("/api/generate");
     const s = r.ok ? await r.json().catch(() => ({})) : {};
     live = Boolean(s.live);
-    setMode(live ? "real" : "demo");
     // Say why live mode is off, so a missing key and a server error look different.
     const why = !r.ok ? ` (the server check failed: HTTP ${r.status})` : s.config_error ? " (the server couldn't load its settings)" : s.key_found === false ? " (no API key on this deployment)" : "";
     $("status").textContent = live ? `Live mode on: answers go to Claude (${s.model}).` : `Demo mode: live answers aren't connected yet${why}, so the sample employees show how results look.`;
   } catch {
-    setMode("demo");
     $("status").textContent = "Demo mode: sample employees only.";
   }
 }

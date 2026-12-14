@@ -10,7 +10,7 @@ Built by Sasha Mead, with Claude Code.
 
 You can run it yourself in 2 minutes:
 
-1. Open the demo and type a public company and your role, such as "Accounts payable specialist". Or pick the demo company.
+1. Open the demo and type a U.S.-listed public company and your role, such as "Accounts payable specialist".
 2. Say in a sentence what you'd most like AI to help you with. Optionally, add your company's AI policy. While you type, Claude builds a survey for your role at that company.
 3. Tick three or four tasks, say roughly what share of your week each takes, and tick the data they touch.
 4. Hit **Get my use cases**. Claude returns a personal plan in 20 to 30 seconds.
@@ -62,7 +62,7 @@ All of these inputs are labeled **Assumed**: the fit bands, the 40-hour week, 46
 
 Each use case also names the business KPI it moves, such as deductions recovered or forecast error. It's marked **direct** when the use case changes the KPI itself and **indirect** when it feeds it. KPIs are named, not priced.
 
-## Your company, or the demo company
+## Your company
 
 **Type any U.S.-listed public company.** The name or ticker is checked against the SEC's list of public companies. While the person writes their goal, two short Claude calls run in the background:
 
@@ -71,7 +71,9 @@ Each use case also names the business KPI it moves, such as deductions recovered
 
 Both come from Claude's own knowledge, with no web search, so they're fast and labeled **Assumed**: they may be out of date. If a call fails, the survey falls back to general tasks for the department, and the plan falls back to a generic profile and says so. Private or unknown companies are turned away for now.
 
-**The demo company** is **a $650M housewares company**, an outside-in profile built only from a real listed company's public filings, earnings materials and job postings, then anonymized. It is not affiliated with or endorsed by that company. Every item in the profile is labeled:
+## The sample employees
+
+The seven sample employees work at **a $650M housewares company**, an outside-in profile built only from a real listed company's public filings, earnings materials and job postings, then anonymized. It is not affiliated with or endorsed by that company. Every item in the profile is labeled:
 
 - **Published:** from the company's filings, earnings materials or job postings
 - **Similar company:** from a job posting for the same role at a similar company
@@ -85,7 +87,7 @@ A person can upload their company's AI policy as a PDF or text, or paste it in. 
 
 ## Who has used it
 
-[Sasha to confirm: e.g. "I built and tested it myself across all 14 roles."] The seven sample employees are real Claude output: a GitHub Action sends each sample survey through the live site and saves what comes back.
+Sasha built and tested it; there are no outside testers yet. The seven sample employees are real Claude output: a GitHub Action sends each sample survey through the live site and saves what comes back.
 
 ## How it's built
 
@@ -98,7 +100,7 @@ A person can upload their company's AI policy as a PDF or text, or paste it in. 
 | `lib/prompt.js` | What Claude receives, and the structured output schema |
 | `lib/logic.js` | The rule check, time and value math, and the leadership rollup |
 | `config/guidelines.md` | The Employee AI Guidelines: plain-language and generic |
-| `config/companies/` | The demo company profile, and the generic profile used for real companies |
+| `config/companies/` | The base profile used for every company, and the sample employees' company profile |
 | `config/tickers.json` | The list of U.S.-listed public companies, refreshed from the SEC by a GitHub Action |
 | `demo/samples.json` | Seven sample employees, so the demo works instantly |
 
