@@ -64,7 +64,7 @@ Each use case also names the business KPI it moves, such as deductions recovered
 
 ## Your company
 
-**Type any U.S.-listed public company.** The name or ticker is checked against the SEC's list of public companies. While the person writes their goal, two short Claude calls run in the background:
+**Type any U.S.-listed public company.** The name or ticker is checked against Nasdaq's public list of U.S.-listed companies (Nasdaq, NYSE and other U.S. exchanges). While the person writes their goal, two short Claude calls run in the background:
 
 1. **Role and tasks** (a few seconds): Claude checks the role makes sense, then returns 6 to 8 tasks that role does at that company, a typical salary range, and data types specific to the company, such as partner data.
 2. **Company profile** (about 10 seconds): what the company does, a few facts, the six value levers to aim at, and any brands or regulations that matter.
@@ -101,7 +101,7 @@ Sasha built and tested it; there are no outside testers yet. The seven sample em
 | `lib/logic.js` | The rule check, time and value math, and the leadership rollup |
 | `config/guidelines.md` | The Employee AI Guidelines: plain-language and generic |
 | `config/companies/` | The base profile used for every company, and the sample employees' company profile |
-| `config/tickers.json` | The list of U.S.-listed public companies, refreshed from the SEC by a GitHub Action |
+| `config/tickers.json` | The list of U.S.-listed public companies, refreshed from Nasdaq's symbol directory by a GitHub Action |
 | `demo/samples.json` | Seven sample employees, so the demo works instantly |
 
 **Tooling:** Claude API (Claude Haiku 5.5 with structured outputs), Vercel, GitHub Actions, and Claude Code. One person's run, three Claude calls in all, costs well under a cent.
