@@ -2,7 +2,7 @@
 
 **Find the highest-value AI work across a company in a week, and know what ships Monday.**
 
-**Live demo:** [employee-ai-accelerator.vercel.app](https://employee-ai-accelerator.vercel.app) · **2-minute walkthrough:** [Loom to come]
+**Live demo:** [employee-ai-accelerator.vercel.app](https://employee-ai-accelerator.vercel.app)
 
 Built by Sasha Mead, with Claude Code.
 
@@ -85,10 +85,6 @@ The guidelines are generic, so any company can adopt them.
 
 A person can upload their company's AI policy as a PDF or text, or paste it in. It sits on top of the generic guidelines, and **the stricter rule wins**. If the policy bans a tool, data type or use, the flag goes up and the plan cites the policy. If the policy seems to allow something the guidelines flag, the flag stays, with a note to confirm with the company's AI owner. The policy is sent to Claude for that plan only and isn't saved.
 
-## Who has used it
-
-Sasha built and tested it; there are no outside testers yet. The seven sample employees are real Claude output: a GitHub Action sends each sample survey through the live site and saves what comes back.
-
 ## How it's built
 
 | Piece | What it does |
@@ -113,11 +109,5 @@ Sasha built and tested it; there are no outside testers yet. The seven sample em
 - Responses are saved without names. The goal and any policy aren't saved; only Claude's short theme for the goal is.
 - Profiles for real companies come from Claude's training data, so they can be out of date. Public companies only for now.
 - Not a formal policy or legal advice.
-
-## Run your own copy
-
-1. Fork this repo and import it into Vercel.
-2. In Vercel, add the environment variable `ANTHROPIC_API_KEY` with a key from the Claude Console. Optional: set `CLAUDE_MODEL` to use a different model.
-3. Deploy. Without a key, the site runs in demo mode with the sample employees.
 
 Adoption levels are adapted from Tenex's public AI strategy playbook.
