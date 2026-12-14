@@ -911,10 +911,12 @@ async function start() {
   buildSurvey();
   try {
     const r = await fetch("/api/generate");
-    const s = r.ok ? await r.json() : {};
+    const s = r.ok ? await r.json().catch(() => ({})) : {};
     live = Boolean(s.live);
     setMode(live ? "real" : "demo");
-    $("status").textContent = live ? `Live mode on: answers go to Claude (${s.model}).` : "Demo mode: live answers aren't connected yet, so the sample employees show how results look.";
+    // Say why live mode is off, so a missing key and a server error look different.
+    const why = !r.ok ? ` (the server check failed: HTTP ${r.status})` : s.config_error ? " (the server couldn't load its settings)" : s.key_found === false ? " (no API key on this deployment)" : "";
+    $("status").textContent = live ? `Live mode on: answers go to Claude (${s.model}).` : `Demo mode: live answers aren't connected yet${why}, so the sample employees show how results look.`;
   } catch {
     setMode("demo");
     $("status").textContent = "Demo mode: sample employees only.";

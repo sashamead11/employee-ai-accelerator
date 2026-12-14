@@ -18,19 +18,32 @@ import { SurveyGenSchema, ProfileGenSchema } from "../lib/company-prompt.js";
 import { MODEL, ResponseSchema, buildSystem, buildUserMessage } from "../lib/prompt.js";
 import { cleanCompany } from "./company.js";
 
+// Config is loaded on first use, inside a try, so a missing file shows up as a clear
+// error from the health check instead of crashing the whole function.
 const root = process.cwd();
-const guidelines = readFileSync(path.join(root, "config", "guidelines.md"), "utf8");
-const demo = JSON.parse(readFileSync(path.join(root, "config", "companies", "housewares-650m.json"), "utf8"));
-const generic = JSON.parse(readFileSync(path.join(root, "config", "companies", "generic.json"), "utf8"));
-const demoSystem = buildSystem(guidelines, demo);
+let guidelines, demo, generic, demoSystem, loadError = null;
+function loadConfig() {
+  if (demoSystem || loadError) return;
+  try {
+    guidelines = readFileSync(path.join(root, "config", "guidelines.md"), "utf8");
+    demo = JSON.parse(readFileSync(path.join(root, "config", "companies", "housewares-650m.json"), "utf8"));
+    generic = JSON.parse(readFileSync(path.join(root, "config", "companies", "generic.json"), "utf8"));
+    demoSystem = buildSystem(guidelines, demo);
+  } catch (err) {
+    loadError = String(err?.message || err);
+    console.error("Config load failed", err);
+  }
+}
 
 const MAX_POLICY_TEXT = 60000; // characters, about 15,000 tokens
 const MAX_POLICY_PDF = 3_000_000; // base64 characters, about a 2.2 MB file (Vercel caps a request at 4.5 MB)
 
 export default async function handler(req, res) {
+  loadConfig();
   if (req.method === "GET") {
-    return res.status(200).json({ live: Boolean(process.env.ANTHROPIC_API_KEY), model: MODEL });
+    return res.status(200).json({ live: Boolean(process.env.ANTHROPIC_API_KEY) && !loadError, key_found: Boolean(process.env.ANTHROPIC_API_KEY), model: MODEL, ...(loadError ? { config_error: loadError } : {}) });
   }
+  if (loadError) return res.status(500).json({ error: "config", message: "The app's settings didn't load on the server." });
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(503).json({ error: "no_key", message: "Live mode isn't connected yet. Try a sample employee." });
